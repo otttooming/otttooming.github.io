@@ -2,6 +2,7 @@ import CoverImage from '../../../components/CoverImage/CoverImage';
 import { Link } from '../../../components/Link/Link';
 import Logo from '../../../components/Logo/Logo';
 import { Project } from '../../../content/content';
+import { truncate } from '../../../utils/truncate';
 import { ProjectHeader } from './ProjectHeader';
 import styles from './ProjectItem.module.css';
 
@@ -39,7 +40,7 @@ export const ProjectItem = ({ project, preload }: Props) => {
           <ProjectHeader title={title} kind={kind} as="h2" />
         </Link>
 
-        <p className={styles.excerpt}>{excerpt}</p>
+        <p className={styles.excerpt}>{truncate(excerpt, 72)}</p>
       </div>
     </li>
   );

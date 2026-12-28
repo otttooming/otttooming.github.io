@@ -8,6 +8,7 @@ import { MDXContent } from '../../../components/MDXContent/MDXContent';
 import TagList from '../../../components/TagList/TagList';
 import { techTags } from '../../../constants/tech';
 import { projects } from '../../../content/content';
+import { truncate } from '../../../utils/truncate';
 import { ProjectHeader } from '../_components/ProjectHeader';
 import styles from './page.module.css';
 
@@ -27,7 +28,7 @@ const getProject = async (params: Props['params']) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { title, excerpt } = await getProject(params);
 
-  return { title, description: excerpt };
+  return { title, description: truncate(excerpt, 155) };
 }
 
 export default async function ProjectPage({ params }: Props) {

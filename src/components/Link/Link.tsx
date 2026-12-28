@@ -4,6 +4,8 @@ import { isExternalLink, isFile } from '../../utils/links';
 import { ExternalLink } from '../Icons/Icons';
 import styles from './Link.module.css';
 
+const WORD_JOINER = '\u2060';
+
 type Props = {
   href: string;
   variant?: 'base' | 'button' | 'text';
@@ -25,7 +27,11 @@ export const Link = ({
         {children}
 
         {variant !== 'base' && (
-          <ExternalLink size={14} className={styles.icon} />
+          <>
+            {/* A word joiner keeps the icon on the same line as the last word. */}
+            {WORD_JOINER}
+            <ExternalLink size={14} className={styles.icon} />
+          </>
         )}
       </a>
     );
