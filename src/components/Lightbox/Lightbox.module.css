@@ -1,0 +1,63 @@
+.open,
+.close {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+}
+
+.open {
+  inline-size: 100%;
+  cursor: zoom-in;
+
+  > img {
+    inline-size: 100%;
+  }
+}
+
+.close {
+  cursor: zoom-out;
+
+  /* As large as the screen allows, without changing the shape of the image. */
+  > img {
+    inline-size: auto;
+    max-inline-size: calc(100dvw - 32px);
+    max-block-size: calc(100dvh - 32px);
+  }
+}
+
+.dialog {
+  max-inline-size: none;
+  max-block-size: none;
+  margin: auto;
+  border: 0;
+  background: none;
+  opacity: 0;
+  scale: 0.95;
+  transition:
+    opacity 0.2s,
+    scale 0.2s,
+    overlay 0.2s allow-discrete,
+    display 0.2s allow-discrete;
+
+  &::backdrop {
+    background: color-mix(in srgb, var(--color-page) 95%, transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  &[open],
+  &[open]::backdrop {
+    opacity: 1;
+    scale: 1;
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+}
+
+/* The page behind an open image does not scroll. */
+:root:has(.dialog:modal) {
+  overflow: hidden;
+}
