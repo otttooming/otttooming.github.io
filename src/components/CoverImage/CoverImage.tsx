@@ -11,7 +11,7 @@ type Props = {
   variant: 'page' | 'list' | 'card' | 'illustration';
   background?: string | null;
   fit?: 'contain' | 'cover';
-  priority?: boolean;
+  preload?: boolean;
 };
 
 const CoverImage = ({
@@ -23,7 +23,7 @@ const CoverImage = ({
   variant,
   background,
   fit = 'cover',
-  priority,
+  preload,
 }: Props) => {
   return (
     <div
@@ -37,7 +37,7 @@ const CoverImage = ({
         alt={alt}
         src={src}
         sizes={sizes}
-        priority={priority}
+        preload={preload}
         style={{ objectFit: fit }}
       />
     </div>

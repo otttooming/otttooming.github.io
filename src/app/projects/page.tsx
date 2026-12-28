@@ -46,7 +46,7 @@ export default async function Projects() {
               fit={featured.fit}
               variant="list"
               sizes="(width >= 48em) 463px, 100vw"
-              priority={index === 0}
+              preload={index === 0}
             />
           </ProjectItem>
         ))}

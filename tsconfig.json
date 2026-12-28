@@ -4,7 +4,7 @@
     "target": "ES2023",
     "moduleResolution": "bundler",
     "lib": ["dom", "ESNext"],
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "esModuleInterop": true,
     "noImplicitAny": true,
     "strictNullChecks": false,
@@ -21,6 +21,12 @@
       }
     ]
   },
-  "include": ["**/*.ts", "**/*.tsx", "next-env.d.ts", ".next/types/**/*.ts"],
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "next-env.d.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
   "exclude": ["node_modules"]
 }

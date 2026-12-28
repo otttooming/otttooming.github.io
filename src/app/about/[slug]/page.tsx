@@ -44,7 +44,7 @@ export default async function AboutPage({
             fit="contain"
             variant="illustration"
             sizes="100vw"
-            priority={true}
+            preload={true}
           />
         </figure>
 

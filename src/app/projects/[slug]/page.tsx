@@ -67,7 +67,7 @@ export default async function ProjectPostPage({ params }: Props) {
             fit={fit}
             variant="page"
             sizes="(width >= 64em) 992px, 100vw"
-            priority={true}
+            preload={true}
           />
         </figure>
 

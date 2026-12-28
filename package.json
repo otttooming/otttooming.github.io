@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "author": "Ott Tooming <otttooming@gmail.com>",
   "dependencies": {
-    "next": "15.5.31",
+    "next": "16.5.3",
     "next-mdx-remote-client": "^2.1.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -41,5 +41,8 @@
   },
   "engines": {
     "node": "26.x"
-  }
+  },
+  "browserslist": [
+    "baseline widely available"
+  ]
 }
