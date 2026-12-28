@@ -21,19 +21,3 @@
 .listItem {
   margin-block-start: 8px;
 }
-
-.link {
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
-  text-underline-offset: 0.2em;
-
-  &:hover {
-    text-decoration-color: currentColor;
-  }
-}
-
-.linkIcon {
-  display: inline-block;
-  margin-inline: 4px 2px;
-  vertical-align: -0.1em;
-}

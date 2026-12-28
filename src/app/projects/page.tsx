@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import CoverImage from '../../components/CoverImage/CoverImage';
 import Layout from '../../components/Layout/Layout';
 import { PageIntro } from '../../components/PageIntro/PageIntro';
-import { getProjects } from '../../services/getProjects';
+import { projects } from '../../content/content';
 import { ProjectItem } from './_components/ProjectItem';
 import styles from './page.module.css';
 
@@ -10,9 +10,7 @@ export const metadata: Metadata = {
   title: 'Projects | Personal portfolio - Ott',
 };
 
-export default async function Projects() {
-  const projects = await getProjects();
-
+export default function Projects() {
   return (
     <Layout.Breakout as="main">
       <PageIntro>
@@ -29,7 +27,7 @@ export default async function Projects() {
       </PageIntro>
 
       <ol className={styles.list}>
-        {projects.map(({ slug, title, kind, company, featured }, index) => (
+        {projects.map(({ slug, path, title, kind, company, featured }, index) => (
           <ProjectItem
             key={slug}
             slug={slug}
@@ -38,7 +36,7 @@ export default async function Projects() {
             company={company}
           >
             <CoverImage
-              src={`/content/projects/${slug}/${featured.src}`}
+              src={`${path}/${featured.src}`}
               height={featured.height}
               width={featured.width}
               background={featured.background}

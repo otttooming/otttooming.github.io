@@ -1,21 +1,14 @@
-import { MDXRemote } from 'next-mdx-remote-client/rsc';
-import MDXComponents from '../../../components/MDXComponents/MDXComponents';
 import { Metadata } from 'next';
-import { readPost } from '../../../services/readPost';
-import Layout from '../../../components/Layout/Layout';
+import { notFound } from 'next/navigation';
 import CoverImage from '../../../components/CoverImage/CoverImage';
+import Layout from '../../../components/Layout/Layout';
+import { MDXContent } from '../../../components/MDXContent/MDXContent';
+import { about } from '../../../content/content';
 import styles from './page.module.css';
 
-type Frontmatter = {
-  date: string;
-  slug: string;
-  featured: {
-    illustration: string;
-    width: number;
-    height: number;
-    alt: string;
-  };
-};
+export const dynamicParams = false;
+
+export const generateStaticParams = () => about.map(({ slug }) => ({ slug }));
 
 export const metadata: Metadata = {
   title: 'About me | Personal portfolio - Ott',
@@ -23,14 +16,10 @@ export const metadata: Metadata = {
 
 export default async function AboutPage({
   params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+}: PageProps<'/about/[slug]'>) {
   const { slug } = await params;
-  const {
-    source,
-    featured: { illustration, height, width, alt },
-  } = await readPost<Frontmatter>`public/content/about/${slug}`;
+  const entry = about.find((item) => item.slug === slug) ?? notFound();
+  const { illustration, height, width, alt } = entry.featured;
 
   return (
     <main>
@@ -38,7 +27,7 @@ export default async function AboutPage({
         <figure className={styles.cover}>
           <CoverImage
             alt={alt}
-            src={`/content/about/${slug}/${illustration}`}
+            src={`${entry.path}/${illustration}`}
             height={height}
             width={width}
             fit="contain"
@@ -48,11 +37,7 @@ export default async function AboutPage({
           />
         </figure>
 
-        <MDXRemote
-          options={{ parseFrontmatter: true }}
-          components={MDXComponents}
-          source={source}
-        />
+        <MDXContent entry={entry} />
       </Layout.Breakout>
     </main>
   );

@@ -1,12 +1,12 @@
 import NextLink from 'next/link';
 import { PropsWithChildren } from 'react';
-import { getIsExternalLink } from '../../utils/getIsExternalLink';
+import { isExternalLink, isFile } from '../../utils/links';
 import { ExternalLink } from '../Icons/Icons';
 import styles from './Link.module.css';
 
 type Props = {
   href: string;
-  variant?: 'base' | 'button';
+  variant?: 'base' | 'button' | 'text';
 };
 
 export const Link = ({
@@ -14,7 +14,7 @@ export const Link = ({
   href,
   variant = 'base',
 }: PropsWithChildren<Props>) => {
-  if (getIsExternalLink(href)) {
+  if (isExternalLink(href)) {
     return (
       <a
         href={href}
@@ -24,9 +24,17 @@ export const Link = ({
       >
         {children}
 
-        {variant === 'button' && (
+        {variant !== 'base' && (
           <ExternalLink size={14} className={styles.icon} />
         )}
+      </a>
+    );
+  }
+
+  if (isFile(href)) {
+    return (
+      <a href={href} className={styles[variant]}>
+        {children}
       </a>
     );
   }

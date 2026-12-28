@@ -9,12 +9,6 @@
   background: #fff;
 }
 
-.content {
-  position: relative;
-  inline-size: 100%;
-  block-size: 340px;
-
-  img {
-    object-fit: contain;
-  }
+.image {
+  inline-size: 480px;
 }

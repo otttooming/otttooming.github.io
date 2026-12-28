@@ -1,10 +1,11 @@
-import { PropsWithChildren } from 'react';
+import Image from 'next/image';
+import { ContentImage } from '../MDXContent/MDXContent';
 import styles from './Illustration.module.css';
 
-const Illustration = ({ children }: PropsWithChildren) => {
+const Illustration = ({ image }: { image: ContentImage }) => {
   return (
     <div className={styles.wrapper}>
-      <div className={styles.content}>{children}</div>
+      <Image {...image} className={styles.image} />
     </div>
   );
 };

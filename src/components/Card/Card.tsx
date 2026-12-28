@@ -1,45 +1,17 @@
-import { MDXRemote } from 'next-mdx-remote-client/rsc';
-import { getProjects } from '../../services/getProjects';
+import { projects, Technology } from '../../content/content';
 import CoverImage from '../CoverImage/CoverImage';
-import * as logosImport from '../Logo/Logos';
-import MDXComponents from '../MDXComponents/MDXComponents';
-import { getMatchingProjects } from './Card.helpers';
+import * as Logos from '../Logo/Logos';
+import { MDXContent } from '../MDXContent/MDXContent';
 import styles from './Card.module.css';
 
-const LOGOS = Object.fromEntries(
-  Object.entries(logosImport).map(([key, value]) => [key.toLowerCase(), value]),
-);
-
-export interface CardProps {
-  title: string;
-  slug: string;
-  source: string;
-  featured: { background?: string };
-  projects: Awaited<ReturnType<typeof getProjects>>;
-}
-
-const Item = ({ slug, featured, title }: CardProps['projects'][number]) => {
-  const { src, height, width, background, fit } = featured;
-
-  return (
-    <li className={styles.project}>
-      <CoverImage
-        alt={title}
-        src={`/content/projects/${slug}/${src}`}
-        background={background}
-        height={height}
-        width={width}
-        sizes="320px"
-        fit={fit}
-        variant="card"
-      />
-    </li>
-  );
+const LOGOS: Record<string, React.ComponentType> = {
+  graphql: Logos.GraphQL,
+  react: Logos.React,
+  typescript: Logos.TypeScript,
 };
 
-const Card = ({ title, slug, featured, source, projects }: CardProps) => {
-  const matchingProjects = getMatchingProjects(projects, title);
-
+const Card = ({ technology }: { technology: Technology }) => {
+  const { title, slug, featured } = technology;
   const Logo = LOGOS[slug];
 
   return (
@@ -59,9 +31,22 @@ const Card = ({ title, slug, featured, source, projects }: CardProps) => {
         <div className={styles.logo}>{Logo && <Logo />}</div>
 
         <ul className={styles.projects}>
-          {matchingProjects.map((item) => (
-            <Item key={item.slug} {...item} />
-          ))}
+          {projects
+            .filter(({ tech }) => tech.includes(slug))
+            .map(({ slug, title, path, featured }) => (
+              <li key={slug} className={styles.project}>
+                <CoverImage
+                  alt={title}
+                  src={`${path}/${featured.src}`}
+                  background={featured.background}
+                  height={featured.height}
+                  width={featured.width}
+                  sizes="320px"
+                  fit={featured.fit}
+                  variant="card"
+                />
+              </li>
+            ))}
         </ul>
       </div>
 
@@ -70,11 +55,7 @@ const Card = ({ title, slug, featured, source, projects }: CardProps) => {
           <strong>{title}</strong>
         </h2>
 
-        <MDXRemote
-          options={{ parseFrontmatter: true }}
-          components={MDXComponents}
-          source={source}
-        />
+        <MDXContent entry={technology} />
       </div>
     </li>
   );

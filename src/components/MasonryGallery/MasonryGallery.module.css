@@ -1,15 +1,13 @@
-.wrapper {
+/* Columns are at least 300px wide. There are never more columns than pictures. */
+.gallery {
   --width: 1248px;
 
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-  gap: 16px;
-  margin-block: var(--space-section);
+  columns: var(--columns) 300px;
+  column-gap: 16px;
+  margin-block: var(--space-section) 64px;
 }
 
 .item {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  border-radius: var(--radius-s);
+  break-inside: avoid;
+  margin-block-end: 16px;
 }
