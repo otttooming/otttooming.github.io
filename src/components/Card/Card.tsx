@@ -2,7 +2,7 @@ import CoverImage from '../CoverImage/CoverImage';
 import MDXComponents from '../MDXComponents/MDXComponents';
 import { getMatchingProjects } from './Card.helpers';
 import * as styles from './Card.css';
-import { getProjects } from '../../app/projects/page';
+import { getProjects } from '../../services/getProjects';
 import { MDXRemote } from 'next-mdx-remote-client/rsc';
 import * as logosImport from '../Logo/Logos';
 

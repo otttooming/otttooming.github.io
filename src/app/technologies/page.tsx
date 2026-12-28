@@ -1,5 +1,5 @@
 import Card from '../../components/Card/Card';
-import { getProjects } from '../projects/page';
+import { getProjects } from '../../services/getProjects';
 import { readDirNames } from '../../utils/fs';
 import { Metadata } from 'next';
 import { readPost } from '../../services/readPost';
