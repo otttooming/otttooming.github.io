@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
     // gives the same HTML for this content, but needs over 100 more packages.
     mdxRs: true,
   },
+  images: {
+    formats: ['image/avif', 'image/webp'],
+  },
   turbopack: {
     rules: {
       '*.mdx': {
