@@ -1,14 +1,38 @@
 import NextLink from 'next/link';
-import { PropsWithChildren } from 'react';
+import { PropsWithChildren, ReactNode } from 'react';
 import { isExternalLink, isFile } from '../../utils/links';
 import { ExternalLink } from '../Icons/Icons';
 import styles from './Link.module.css';
 
-const WORD_JOINER = '\u2060';
-
 type Props = {
   href: string;
   variant?: 'base' | 'button' | 'text';
+};
+
+/** Keeps the icon on the same line as the last word. */
+const withIcon = (children: ReactNode) => {
+  const icon = <ExternalLink size={14} className={styles.icon} />;
+
+  if (typeof children !== 'string') {
+    return (
+      <>
+        {children}
+        {icon}
+      </>
+    );
+  }
+
+  const lastWord = children.lastIndexOf(' ') + 1;
+
+  return (
+    <>
+      {children.slice(0, lastWord)}
+      <span className={styles.lastWord}>
+        {children.slice(lastWord)}
+        {icon}
+      </span>
+    </>
+  );
 };
 
 export const Link = ({
@@ -24,15 +48,16 @@ export const Link = ({
         target="_blank"
         rel="noopener noreferrer"
       >
-        {children}
+        {variant === 'text' && withIcon(children)}
 
-        {variant !== 'base' && (
+        {variant === 'button' && (
           <>
-            {/* A word joiner keeps the icon on the same line as the last word. */}
-            {WORD_JOINER}
-            <ExternalLink size={14} className={styles.icon} />
+            {children}
+            <ExternalLink size={14} />
           </>
         )}
+
+        {variant === 'base' && children}
       </a>
     );
   }
