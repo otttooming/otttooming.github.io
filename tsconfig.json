@@ -1,25 +1,23 @@
 {
   "compilerOptions": {
-    "module": "esnext",
     "target": "ES2023",
+    "lib": ["dom", "dom.iterable", "ESNext"],
+    "module": "esnext",
     "moduleResolution": "bundler",
-    "lib": ["dom", "ESNext"],
     "jsx": "react-jsx",
-    "esModuleInterop": true,
-    "noImplicitAny": true,
-    "strictNullChecks": false,
-    "allowJs": false,
-    "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
     "incremental": true,
-    "resolveJsonModule": true,
     "isolatedModules": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
     "plugins": [
       {
         "name": "next"
       }
-    ]
+    ],
+    "allowJs": true
   },
   "include": [
     "**/*.ts",

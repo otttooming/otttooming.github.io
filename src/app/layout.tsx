@@ -34,10 +34,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
     // The script below can add an attribute to this element before React starts.
     <html lang="en" className={montserrat.variable} suppressHydrationWarning>
       <head>
-        <script
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: a constant from our own code
-          dangerouslySetInnerHTML={{ __html: restoreThemeScript }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: restoreThemeScript }} />
       </head>
       <body>
         <Header />

@@ -15,7 +15,9 @@ export interface ContentImage {
 /** Finds the images in MDX children, where paragraphs can be around them. */
 const findImages = (children: ReactNode): { src: string; alt: string }[] =>
   Children.toArray(children).flatMap((child) => {
-    if (!isValidElement<{ src?: string; alt?: string } & PropsWithChildren>(child)) {
+    if (
+      !isValidElement<{ src?: string; alt?: string } & PropsWithChildren>(child)
+    ) {
       return [];
     }
 

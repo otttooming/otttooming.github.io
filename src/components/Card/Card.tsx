@@ -21,11 +21,10 @@ const Card = ({ technology }: { technology: Technology }) => {
         { '--card-background': featured.background } as React.CSSProperties
       }
     >
-      <div
+      <section
         className={styles.header}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: lets keyboards scroll the pictures
         tabIndex={0}
-        role="group"
         aria-label={`Projects with ${title}`}
       >
         <div className={styles.logo}>{Logo && <Logo />}</div>
@@ -48,7 +47,7 @@ const Card = ({ technology }: { technology: Technology }) => {
               </li>
             ))}
         </ul>
-      </div>
+      </section>
 
       <div className={styles.content}>
         <h2>

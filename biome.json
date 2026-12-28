@@ -1,6 +1,12 @@
 {
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
   "files": {
-    "includes": ["**", "!**/src/types.d.ts"]
+    "includes": ["**", "!public"]
   },
   "assist": {
     "actions": {
@@ -14,15 +20,11 @@
       "a11y": {
         "noSvgWithoutTitle": "off"
       },
-      "complexity": {
-        "noForEach": "off"
-      },
       "style": {
         "useImportType": "off"
       },
       "suspicious": {
-        "noArrayIndexKey": "off",
-        "noExplicitAny": "off"
+        "noArrayIndexKey": "off"
       }
     }
   },
@@ -33,6 +35,11 @@
     "formatter": {
       "quoteStyle": "single",
       "jsxQuoteStyle": "double"
+    }
+  },
+  "css": {
+    "formatter": {
+      "quoteStyle": "single"
     }
   }
 }
