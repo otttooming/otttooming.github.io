@@ -46,5 +46,8 @@
   },
   "bugs": {
     "url": "https://github.com/otttooming/otttooming.github.io/issues"
+  },
+  "engines": {
+    "node": "26.x"
   }
 }
