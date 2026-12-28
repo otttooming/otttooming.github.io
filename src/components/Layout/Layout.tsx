@@ -1,15 +1,5 @@
 import { PropsWithChildren } from 'react';
-import * as styles from './Layout.css';
-
-const DetailHeader = ({ children }: PropsWithChildren) => (
-  <header className={styles.detailHeader}>{children}</header>
-);
-
-const Hero = ({ children, ...restProps }: PropsWithChildren) => (
-  <figure {...restProps} className={styles.hero}>
-    {children}
-  </figure>
-);
+import styles from './Layout.module.css';
 
 const Breakout = ({
   children,
@@ -19,7 +9,5 @@ const Breakout = ({
 }>) => <ComponentTag className={styles.breakout}>{children}</ComponentTag>;
 
 export default {
-  DetailHeader,
-  Hero,
   Breakout,
 };

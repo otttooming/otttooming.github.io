@@ -9,6 +9,7 @@ import { Metadata } from 'next';
 import { ProjectHeader } from '../_components/ProjectHeader';
 import { readPost } from '../../../services/readPost';
 import Layout from '../../../components/Layout/Layout';
+import styles from './page.module.css';
 
 type Frontmatter = {
   title: string;
@@ -56,7 +57,7 @@ export default async function ProjectPostPage({ params }: Props) {
   return (
     <main>
       <Layout.Breakout as="article">
-        <Layout.Hero data-layout-breakout>
+        <figure className={styles.cover}>
           <CoverImage
             alt={title}
             src={`/content/projects/${slug}/${src}`}
@@ -64,10 +65,13 @@ export default async function ProjectPostPage({ params }: Props) {
             width={width}
             background={background}
             fit={fit}
+            variant="page"
+            sizes="(width >= 64em) 992px, 100vw"
+            priority={true}
           />
-        </Layout.Hero>
+        </figure>
 
-        <header>
+        <header className={styles.header}>
           <Logo name={company} />
 
           <ProjectHeader as="h1" title={title} kind={kind} />

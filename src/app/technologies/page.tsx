@@ -4,6 +4,8 @@ import { readDirNames } from '../../utils/fs';
 import { Metadata } from 'next';
 import { readPost } from '../../services/readPost';
 import Layout from '../../components/Layout/Layout';
+import { PageIntro } from '../../components/PageIntro/PageIntro';
+import styles from './page.module.css';
 
 type Frontmatter = {
   title: string;
@@ -50,7 +52,7 @@ export default async function Technologies() {
 
   return (
     <Layout.Breakout as="main">
-      <header>
+      <PageIntro>
         <h1>
           <strong>Tech stack</strong> that I currently use
         </h1>
@@ -59,10 +61,10 @@ export default async function Technologies() {
           Passionate about TypeScript, React, NodeJS, GraphQL and statically
           typed languages in general.
         </p>
-      </header>
+      </PageIntro>
 
-      {technologies.map(({ source, title, slug, featured }) => {
-        return (
+      <ol className={styles.list}>
+        {technologies.map(({ source, title, slug, featured }) => (
           <Card
             key={slug}
             title={title}
@@ -71,8 +73,8 @@ export default async function Technologies() {
             featured={featured}
             projects={projects}
           />
-        );
-      })}
+        ))}
+      </ol>
     </Layout.Breakout>
   );
 }

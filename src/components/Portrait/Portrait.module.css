@@ -1,0 +1,5 @@
+.image {
+  inline-size: 100%;
+  border-radius: 70% 30% 30% 70% / 60% 40% 60% 40%;
+  box-shadow: var(--shadow-image);
+}

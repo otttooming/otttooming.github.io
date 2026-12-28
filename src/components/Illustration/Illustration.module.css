@@ -1,0 +1,20 @@
+.wrapper {
+  --width: 1280px;
+
+  display: flex;
+  justify-content: center;
+  margin-block: 160px 64px;
+  padding: 64px;
+  border-radius: var(--radius-m);
+  background: #fff;
+}
+
+.content {
+  position: relative;
+  inline-size: 100%;
+  block-size: 340px;
+
+  img {
+    object-fit: contain;
+  }
+}

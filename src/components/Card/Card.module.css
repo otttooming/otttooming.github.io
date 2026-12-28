@@ -1,0 +1,57 @@
+/* The coloured backdrop covers the header and the top of the text, which overlaps it. */
+.card {
+  display: grid;
+  grid-template: auto 8em 1fr / 0 1fr 0;
+
+  &::before {
+    content: '';
+    grid-area: 1 / 1 / 3 / -1;
+    background: var(--card-background);
+  }
+
+  @media (width >= 48em) {
+    grid-template-columns: 64px 1fr 64px;
+
+    &::before {
+      border-radius: var(--radius-m);
+    }
+  }
+}
+
+.header {
+  grid-area: 1 / 1 / 2 / -1;
+  display: flex;
+  align-items: center;
+  block-size: 320px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  color: #fff;
+}
+
+.logo {
+  flex-shrink: 0;
+  inline-size: 96px;
+  margin-inline: 96px 64px;
+}
+
+.projects {
+  display: flex;
+  gap: 16px;
+  padding-inline-end: 16px;
+}
+
+.project {
+  inline-size: 320px;
+}
+
+.content {
+  grid-area: 2 / 2 / 4 / 3;
+  padding: 32px 16px;
+  border-radius: 0 0 var(--radius-m) var(--radius-m);
+  background: var(--color-surface);
+
+  @media (width >= 48em) {
+    padding-inline: 32px;
+    border-radius: var(--radius-m);
+  }
+}

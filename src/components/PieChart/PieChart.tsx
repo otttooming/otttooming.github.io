@@ -1,4 +1,4 @@
-import * as styles from './PieChart.css';
+import styles from './PieChart.module.css';
 
 interface DataProps {
   name: string;
@@ -87,13 +87,12 @@ export const PieChart = ({ data, info }: Props) => {
 
   return (
     <div className={styles.wrapper}>
-      <ul className={styles.list}>
-        {slices.map(({ name }, index) => (
+      <ul className={styles.legend}>
+        {slices.map(({ name, color }) => (
           <li
             key={name}
-            className={styles.listItem({
-              colorIndex: index as 0 | 1 | 2 | 3 | 4,
-            })}
+            className={styles.legendItem}
+            style={{ '--color': color } as React.CSSProperties}
           >
             {name}
           </li>
@@ -101,7 +100,7 @@ export const PieChart = ({ data, info }: Props) => {
       </ul>
 
       <svg
-        className={styles.pieWrapper}
+        className={styles.chart}
         width={260}
         height={220}
         viewBox="0 0 260 220"
@@ -140,7 +139,7 @@ export const PieChart = ({ data, info }: Props) => {
         ))}
       </svg>
 
-      {info && <div className={styles.infoWrapper}>{info}</div>}
+      {info && <p className={styles.info}>{info}</p>}
     </div>
   );
 };

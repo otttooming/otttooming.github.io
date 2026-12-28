@@ -1,0 +1,15 @@
+.wrapper {
+  --width: 1248px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+  margin-block: var(--space-section);
+}
+
+.item {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+}

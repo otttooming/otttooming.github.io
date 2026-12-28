@@ -1,5 +1,5 @@
 import { Link } from '../Link/Link';
-import * as styles from './TagList.css';
+import styles from './TagList.module.css';
 
 export interface TagListProps {
   tags: string[];
@@ -10,7 +10,7 @@ const TagList = ({ tags, mapping }: TagListProps) => {
   const items = new Set(tags).intersection(new Set(Object.keys(mapping)));
 
   return (
-    <ul className={styles.wrapper}>
+    <ul className={styles.list}>
       {Array.from(items).map((key) => (
         <li key={key}>
           <Link href={mapping[key].url} variant="button">

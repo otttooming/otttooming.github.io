@@ -1,0 +1,8 @@
+/*
+ * Centres its children in a column. A child that needs another width, or no
+ * space at the sides, sets `--width` or `--gutter` on itself.
+ */
+.breakout > * {
+  inline-size: min(100% - 2 * var(--gutter, 16px), var(--width, 928px));
+  margin-inline: auto;
+}

@@ -1,10 +1,10 @@
+import { MDXRemote } from 'next-mdx-remote-client/rsc';
+import { getProjects } from '../../services/getProjects';
 import CoverImage from '../CoverImage/CoverImage';
+import * as logosImport from '../Logo/Logos';
 import MDXComponents from '../MDXComponents/MDXComponents';
 import { getMatchingProjects } from './Card.helpers';
-import * as styles from './Card.css';
-import { getProjects } from '../../services/getProjects';
-import { MDXRemote } from 'next-mdx-remote-client/rsc';
-import * as logosImport from '../Logo/Logos';
+import styles from './Card.module.css';
 
 const LOGOS = Object.fromEntries(
   Object.entries(logosImport).map(([key, value]) => [key.toLowerCase(), value]),
@@ -14,7 +14,7 @@ export interface CardProps {
   title: string;
   slug: string;
   source: string;
-  featured: any;
+  featured: { background?: string };
   projects: Awaited<ReturnType<typeof getProjects>>;
 }
 
@@ -22,42 +22,48 @@ const Item = ({ slug, featured, title }: CardProps['projects'][number]) => {
   const { src, height, width, background, fit } = featured;
 
   return (
-    <div className={styles.projectItem}>
+    <li className={styles.project}>
       <CoverImage
         alt={title}
         src={`/content/projects/${slug}/${src}`}
         background={background}
         height={height}
         width={width}
-        sizes="(max-width: 320px) 100vw, 33vw"
+        sizes="320px"
         fit={fit}
+        variant="card"
       />
-    </div>
+    </li>
   );
 };
 
 const Card = ({ title, slug, featured, source, projects }: CardProps) => {
-  const { background } = featured;
-
   const matchingProjects = getMatchingProjects(projects, title);
 
   const Logo = LOGOS[slug];
-  return (
-    <article
-      className={styles.card}
-      style={{ '--card-background': background } as React.CSSProperties}
-    >
-      <header className={`${styles.header} ${styles.scrollContainer}`}>
-        <div className={styles.illustrationWrapper}>{Logo && <Logo />}</div>
 
-        <div className={styles.projectsContainer}>
-          <div className={styles.projectsList}>
-            {matchingProjects.map((item) => (
-              <Item key={item.slug} {...item} />
-            ))}
-          </div>
-        </div>
-      </header>
+  return (
+    <li
+      className={styles.card}
+      style={
+        { '--card-background': featured.background } as React.CSSProperties
+      }
+    >
+      <div
+        className={styles.header}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: lets keyboards scroll the pictures
+        tabIndex={0}
+        role="group"
+        aria-label={`Projects with ${title}`}
+      >
+        <div className={styles.logo}>{Logo && <Logo />}</div>
+
+        <ul className={styles.projects}>
+          {matchingProjects.map((item) => (
+            <Item key={item.slug} {...item} />
+          ))}
+        </ul>
+      </div>
 
       <div className={styles.content}>
         <h2>
@@ -70,7 +76,7 @@ const Card = ({ title, slug, featured, source, projects }: CardProps) => {
           source={source}
         />
       </div>
-    </article>
+    </li>
   );
 };
 

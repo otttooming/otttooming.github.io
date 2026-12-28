@@ -1,9 +1,9 @@
 import { PropsWithChildren } from 'react';
-import * as styles from './Illustration.css';
+import styles from './Illustration.module.css';
 
 const Illustration = ({ children }: PropsWithChildren) => {
   return (
-    <div className={styles.wrapper} data-layout-breakout>
+    <div className={styles.wrapper}>
       <div className={styles.content}>{children}</div>
     </div>
   );

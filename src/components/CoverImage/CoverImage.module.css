@@ -1,0 +1,33 @@
+.cover {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-image);
+}
+
+.image {
+  inline-size: 100%;
+  max-block-size: inherit;
+}
+
+.page {
+  max-block-size: 70vh;
+}
+
+.list {
+  max-block-size: 360px;
+}
+
+.card {
+  max-block-size: 260px;
+  box-shadow: none;
+}
+
+.illustration {
+  padding: 32px;
+
+  .image {
+    max-block-size: 500px;
+  }
+}

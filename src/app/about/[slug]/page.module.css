@@ -1,0 +1,5 @@
+.cover {
+  --width: 1024px;
+
+  margin-block-start: var(--space-section);
+}

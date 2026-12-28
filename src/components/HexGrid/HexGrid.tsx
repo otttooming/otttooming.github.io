@@ -1,24 +1,32 @@
 import { Link } from '../Link/Link';
 import * as Logos from '../Logo/Logos';
-import * as styles from './HexGrid.css';
+import styles from './HexGrid.module.css';
 
-const Tech = [
-  ['https://www.typescriptlang.org/', Logos.TypeScript],
-  ['https://redux.js.org/', Logos.Redux],
-  ['https://www.gatsbyjs.org/', Logos.Gatsby],
-  ['https://reactjs.org/', Logos.React],
-  ['https://graphql.org/', Logos.GraphQL],
-] as const;
+const TECH = [
+  {
+    href: 'https://www.typescriptlang.org/',
+    Icon: Logos.TypeScript,
+    color: '#007acc',
+  },
+  { href: 'https://redux.js.org/', Icon: Logos.Redux, color: '#764abc' },
+  { href: 'https://www.gatsbyjs.org/', Icon: Logos.Gatsby, color: '#663399' },
+  { href: 'https://reactjs.org/', Icon: Logos.React, color: '#20232a' },
+  {
+    href: 'https://graphql.org/',
+    Icon: Logos.GraphQL,
+    color: 'rgb(221 23 151 / 0.75)',
+  },
+];
 
 const HexGrid = () => {
   return (
-    <ul className={styles.wrapper}>
-      {Tech.map(([href, Icon]) => (
-        <li className={styles.item} key={Icon.name}>
-          <Link href={href} variant="plainExternal">
-            <figure className={styles.hex[Icon.name.toLowerCase()]}>
+    <ul className={styles.grid}>
+      {TECH.map(({ href, Icon, color }) => (
+        <li className={styles.item} key={href}>
+          <Link href={href}>
+            <span className={styles.hex} style={{ background: color }}>
               <Icon className={styles.icon} />
-            </figure>
+            </span>
           </Link>
         </li>
       ))}

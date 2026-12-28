@@ -1,10 +1,10 @@
 import { Children, PropsWithChildren } from 'react';
 import ImageZoom from '../Image/Image.Zoom';
-import * as styles from './MasonryGallery.css';
+import styles from './MasonryGallery.module.css';
 
 const MasonryGallery = ({ children }: PropsWithChildren) => {
   return (
-    <div className={styles.wrapper} data-layout-breakout>
+    <div className={styles.wrapper}>
       {Children.map(children, (child) => (
         <ImageZoom>
           <div className={styles.item}>{child}</div>

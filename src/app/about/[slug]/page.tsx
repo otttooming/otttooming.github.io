@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { readPost } from '../../../services/readPost';
 import Layout from '../../../components/Layout/Layout';
 import CoverImage from '../../../components/CoverImage/CoverImage';
+import styles from './page.module.css';
 
 type Frontmatter = {
   date: string;
@@ -34,17 +35,18 @@ export default async function AboutPage({
   return (
     <main>
       <Layout.Breakout as="article">
-        <Layout.Hero>
+        <figure className={styles.cover}>
           <CoverImage
             alt={alt}
             src={`/content/about/${slug}/${illustration}`}
             height={height}
             width={width}
-            background="#fff"
             fit="contain"
-            wrapper="fullRestricted"
+            variant="illustration"
+            sizes="100vw"
+            priority={true}
           />
-        </Layout.Hero>
+        </figure>
 
         <MDXRemote
           options={{ parseFrontmatter: true }}

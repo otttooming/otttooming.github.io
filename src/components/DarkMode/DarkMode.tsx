@@ -1,24 +1,17 @@
 'use client';
-import { useColorMode } from '../ui/color-mode';
-import { moonSun, moonSunWrapper } from './DarkMode.css';
 
-const DarkMode = ({
-  className,
-}: Pick<React.ComponentProps<'button'>, 'className'>) => {
-  const toggleColorMode = useColorMode();
+import styles from './DarkMode.module.css';
+import { toggleTheme } from './theme';
 
-  return (
-    <button
-      type="button"
-      className={className}
-      onClick={toggleColorMode}
-      aria-label="Toggle dark mode"
-    >
-      <span className={moonSunWrapper}>
-        <span className={moonSun} />
-      </span>
-    </button>
-  );
-};
+const DarkMode = () => (
+  <button
+    type="button"
+    className={styles.button}
+    onClick={toggleTheme}
+    aria-label="Toggle dark mode"
+  >
+    <span className={styles.icon} />
+  </button>
+);
 
 export default DarkMode;

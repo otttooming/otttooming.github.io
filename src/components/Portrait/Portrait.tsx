@@ -1,14 +1,13 @@
 import Image from 'next/image';
 import portrait from '../../images/portrait-ott.jpg';
-import * as styles from './Portrait.css';
+import styles from './Portrait.module.css';
 
 export const Portrait = () => (
   <Image
-    width={466}
-    height={466}
     src={portrait}
     className={styles.image}
     alt="Ott Tooming"
+    sizes="(width >= 48em) 403px, calc(100vw - 32px)"
     priority={true}
   />
 );

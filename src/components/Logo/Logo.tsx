@@ -1,33 +1,28 @@
-import * as styles from './Logo.css';
+import styles from './Logo.module.css';
 import { Gtap, Iglu, Khk, Pethealth, Pipedrive, Voog } from './Logos';
 
-const getLogoClasses = (size?: 'medium' | 'large') =>
-  styles.icon({
-    size: size || 'default',
-  });
+type Size = 'default' | 'medium' | 'large';
 
-const logoMap: Record<
+const LOGOS: Record<
   string,
-  [React.ComponentType<{ className?: string }>, 'medium' | 'large' | undefined]
+  [React.ComponentType<{ className?: string }>, Size]
 > = {
-  voog: [Voog, undefined],
+  voog: [Voog, 'default'],
   iglu: [Iglu, 'large'],
-  gtap: [Gtap, undefined],
-  pipedrive: [Pipedrive, undefined],
+  gtap: [Gtap, 'default'],
+  pipedrive: [Pipedrive, 'default'],
   pethealth: [Pethealth, 'large'],
   khk: [Khk, 'medium'],
 };
 
 type LogoProps = {
-  name: keyof typeof logoMap;
+  name: string;
 };
 
 const Logo = ({ name }: LogoProps) => {
-  const logo = logoMap[name];
+  const [Component, size] = LOGOS[name];
 
-  const [Component, size] = logo;
-
-  return <Component className={getLogoClasses(size)} />;
+  return <Component className={styles[size]} />;
 };
 
 export default Logo;

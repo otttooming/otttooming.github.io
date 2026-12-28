@@ -1,23 +1,12 @@
-import { PropsWithChildren } from 'react';
-import { ExternalLink } from 'react-feather';
 import NextLink from 'next/link';
+import { PropsWithChildren } from 'react';
 import { getIsExternalLink } from '../../utils/getIsExternalLink';
-import { linkRecipe, rightIcon } from './Link.css';
+import { ExternalLink } from '../Icons/Icons';
+import styles from './Link.module.css';
 
 type Props = {
   href: string;
-  variant?: 'base' | 'plainExternal' | 'button';
-};
-
-const External = ({
-  children,
-  ...restProps
-}: PropsWithChildren<React.ComponentProps<'a'>>) => {
-  return (
-    <a {...restProps} target="_blank" rel="noopener noreferrer">
-      {children}
-    </a>
-  );
+  variant?: 'base' | 'button';
 };
 
 export const Link = ({
@@ -25,26 +14,25 @@ export const Link = ({
   href,
   variant = 'base',
 }: PropsWithChildren<Props>) => {
-  if (variant === 'plainExternal') {
-    return (
-      <External className={linkRecipe({ variant: 'base' })} href={href}>
-        {children}
-      </External>
-    );
-  }
-
   if (getIsExternalLink(href)) {
     return (
-      <External className={linkRecipe({ variant })} href={href}>
+      <a
+        href={href}
+        className={styles[variant]}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         {children}
 
-        <ExternalLink className={rightIcon} />
-      </External>
+        {variant === 'button' && (
+          <ExternalLink size={14} className={styles.icon} />
+        )}
+      </a>
     );
   }
 
   return (
-    <NextLink href={href} className={linkRecipe({ variant })}>
+    <NextLink href={href} className={styles[variant]}>
       {children}
     </NextLink>
   );

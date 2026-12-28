@@ -1,38 +1,28 @@
-import { GitHub, Linkedin, Twitter } from 'react-feather';
+import { Metadata } from 'next';
 import Coop from '../components/Coop/Coop';
 import Gallery from '../components/Gallery/Gallery';
 import HexGrid from '../components/HexGrid/HexGrid';
-import * as styles from './page.css';
-import { Metadata } from 'next';
+import { GitHub, Linkedin, Twitter } from '../components/Icons/Icons';
 import Layout from '../components/Layout/Layout';
 import { Portrait } from '../components/Portrait/Portrait';
+import styles from './page.module.css';
 
-const Hero = ({ children }: React.PropsWithChildren) => {
-  return <div className={styles.hero}>{children}</div>;
-};
-
-const AltGrid = ({ children }: React.PropsWithChildren) => (
-  <div className={styles.altGrid}>{children}</div>
-);
-
-const OutLink = ({
+const Profile = ({
+  href,
+  icon,
   children,
-  ...props
-}: React.ComponentPropsWithoutRef<'a'>) => (
+}: React.PropsWithChildren<{ href: string; icon: React.ReactNode }>) => (
   <li>
     <a
-      className={styles.outLink}
+      href={href}
+      className={styles.profile}
       target="_blank"
       rel="noopener noreferrer"
-      {...props}
     >
-      {children}
+      <span className={styles.profileIcon}>{icon}</span>
+      <span>{children}</span>
     </a>
   </li>
-);
-
-const SocialIcon = ({ children }: React.PropsWithChildren) => (
-  <span className={styles.socialIcon}>{children}</span>
 );
 
 export const metadata: Metadata = {
@@ -41,82 +31,75 @@ export const metadata: Metadata = {
 
 const IndexPage = () => (
   <Layout.Breakout as="main">
-    <section className={styles.segment}>
-      <Hero>
+    <section className={styles.hero}>
+      <div className={styles.card}>
         <div>
-          <header>
-            <h1>
-              👋 Hi, I am <strong>Ott</strong>
-            </h1>
-            <h3>
-              Front-end developer/<strong>student</strong>
-            </h3>
-          </header>
+          <h1>
+            👋 Hi, I am <strong>Ott</strong>
+          </h1>
 
-          <ul>
-            <OutLink href="https://github.com/otttooming">
-              <SocialIcon>
-                <GitHub size="20" />
-              </SocialIcon>
+          <p className={styles.tagline}>
+            Front-end developer/<strong>student</strong>
+          </p>
+
+          <ul className={styles.profiles}>
+            <Profile
+              href="https://github.com/otttooming"
+              icon={<GitHub size={20} />}
+            >
               <strong>github.com</strong>/otttooming
-            </OutLink>
+            </Profile>
 
-            <OutLink href="https://www.linkedin.com/in/otttooming/">
-              <SocialIcon>
-                <Linkedin size="16" />
-              </SocialIcon>
+            <Profile
+              href="https://www.linkedin.com/in/otttooming/"
+              icon={<Linkedin size={16} />}
+            >
               <strong>linkedin.com</strong>/in/otttooming
-            </OutLink>
+            </Profile>
 
-            <OutLink href="https://twitter.com/otttooming">
-              <SocialIcon>
-                <Twitter size="16" />
-              </SocialIcon>
+            <Profile
+              href="https://twitter.com/otttooming"
+              icon={<Twitter size={16} />}
+            >
               <strong>twitter.com</strong>/otttooming
-            </OutLink>
+            </Profile>
           </ul>
         </div>
 
         <Portrait />
-      </Hero>
+      </div>
     </section>
 
     <section className={styles.segment}>
-      <header>
-        <h2>
-          <em>Passions</em>
-          <strong>Animal welfare</strong> and my cats and dogs specifically
-        </h2>
-      </header>
+      <h2 className={styles.title}>
+        <em>Passions</em>
+        <strong>Animal welfare</strong> and my cats and dogs specifically
+      </h2>
 
       <Gallery />
     </section>
 
-    <section className={styles.segment} data-layout-breakout>
-      <AltGrid>
-        <HexGrid />
+    <section className={styles.experience}>
+      <HexGrid />
 
-        <header>
-          <h2>
-            <em>Experience</em>
-            <strong>Tech stack</strong> that I currently use
-          </h2>
+      <div>
+        <h2 className={styles.title}>
+          <em>Experience</em>
+          <strong>Tech stack</strong> that I currently use
+        </h2>
 
-          <p>
-            Passionate about TypeScript, React, NodeJS, GraphQL and statically
-            typed languages in general.
-          </p>
-        </header>
-      </AltGrid>
+        <p>
+          Passionate about TypeScript, React, NodeJS, GraphQL and statically
+          typed languages in general.
+        </p>
+      </div>
     </section>
 
-    <section className={styles.segment}>
-      <header>
-        <h2>
-          <em>Industry</em>
-          Some <strong>amazing companies </strong> I&apos;ve worked with
-        </h2>
-      </header>
+    <section className={`${styles.segment} ${styles.industry}`}>
+      <h2 className={styles.title}>
+        <em>Industry</em>
+        Some <strong>amazing companies </strong> I&apos;ve worked with
+      </h2>
 
       <Coop />
     </section>

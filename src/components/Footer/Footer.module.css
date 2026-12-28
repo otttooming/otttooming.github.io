@@ -1,0 +1,12 @@
+.footer {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-m);
+  margin-block: 80px 40px;
+}
+
+.copyleft {
+  display: inline-block;
+  margin-inline-end: 8px;
+  rotate: 180deg;
+}

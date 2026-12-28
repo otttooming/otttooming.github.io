@@ -1,0 +1,71 @@
+/* Every picture has its own place in a collage. */
+.gallery {
+  display: grid;
+  grid-template: repeat(20, minmax(24px, 1fr)) / repeat(9, minmax(16px, 1fr));
+  gap: 16px;
+
+  @media (width >= 60em) {
+    grid-template: repeat(14, minmax(16px, 1fr)) / repeat(22, minmax(16px, 1fr));
+  }
+}
+
+.item {
+  position: relative;
+
+  > img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: var(--radius-m);
+    object-fit: cover;
+  }
+
+  &:nth-of-type(1) {
+    grid-area: 14 / 1 / 21 / 6;
+
+    @media (width >= 60em) {
+      grid-area: 3 / 1 / 12 / 7;
+    }
+  }
+
+  &:nth-of-type(2) {
+    grid-area: 1 / 1 / 8 / 5;
+
+    @media (width >= 60em) {
+      grid-area: 1 / 7 / 8 / 11;
+    }
+  }
+
+  &:nth-of-type(3) {
+    grid-area: 2 / 5 / 8 / 10;
+
+    @media (width >= 60em) {
+      grid-area: 2 / 11 / 8 / 17;
+    }
+  }
+
+  &:nth-of-type(4) {
+    grid-area: 15 / 6 / 21 / 10;
+
+    @media (width >= 60em) {
+      grid-area: 4 / 17 / 10 / 23;
+    }
+  }
+
+  &:nth-of-type(5) {
+    grid-area: 8 / 1 / 14 / 6;
+
+    @media (width >= 60em) {
+      grid-area: 8 / 7 / 14 / 13;
+    }
+  }
+
+  &:nth-of-type(6) {
+    grid-area: 8 / 6 / 15 / 10;
+
+    @media (width >= 60em) {
+      grid-area: 8 / 13 / 15 / 17;
+    }
+  }
+}

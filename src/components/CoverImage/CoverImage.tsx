@@ -1,41 +1,43 @@
 import Image from 'next/image';
-import * as styles from './CoverImage.css';
+import styles from './CoverImage.module.css';
 
 type Props = {
-  fit: 'contain' | 'cover' | null;
   src: string;
-  sizes?: string;
   alt: string;
-  background?: string;
   height: number;
   width: number;
-  wrapper?: 'full' | 'fullRestricted' | 'list';
+  sizes: string;
+  /** How the image is used, which decides how tall it can get. */
+  variant: 'page' | 'list' | 'card' | 'illustration';
+  background?: string | null;
+  fit?: 'contain' | 'cover';
+  priority?: boolean;
 };
 
 const CoverImage = ({
   src,
   alt,
-  background = '#EDF2F7',
   height,
   width,
   sizes,
+  variant,
+  background,
   fit = 'cover',
-  wrapper = 'full',
+  priority,
 }: Props) => {
   return (
     <div
-      className={styles.wrapper[wrapper]}
-      style={{
-        background,
-      }}
+      className={`${styles.cover} ${styles[variant]}`}
+      style={{ background: background ?? '#edf2f7' }}
     >
       <Image
+        className={styles.image}
         height={height}
         width={width}
         alt={alt}
         src={src}
-        priority={true}
         sizes={sizes}
+        priority={priority}
         style={{ objectFit: fit }}
       />
     </div>

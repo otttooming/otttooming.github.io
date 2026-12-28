@@ -1,5 +1,5 @@
 import { Gtap, Iglu, Pipedrive, Voog } from '../Logo/Logos';
-import * as styles from './Coop.css';
+import styles from './Coop.module.css';
 
 interface CompanyLogoProps {
   href: string;
@@ -15,7 +15,7 @@ const CompanyLogo = ({ href, logo: Logo, maxWidth }: CompanyLogoProps) => {
     <li>
       <a
         href={href}
-        className={styles.companyLink}
+        className={styles.link}
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -34,7 +34,7 @@ const COMPANIES = [
 
 const Coop = () => {
   return (
-    <ol className={styles.companyList}>
+    <ol className={styles.list}>
       {COMPANIES.map((company) => (
         <CompanyLogo key={company.href} {...company} />
       ))}

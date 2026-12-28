@@ -1,0 +1,16 @@
+.list {
+  display: flex;
+  flex-flow: row-reverse wrap;
+  justify-content: center;
+}
+
+.link {
+  display: grid;
+  place-items: center;
+  block-size: 128px;
+  margin-inline: 16px;
+}
+
+.logo {
+  inline-size: 200px;
+}

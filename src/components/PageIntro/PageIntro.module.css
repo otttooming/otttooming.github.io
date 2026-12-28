@@ -1,0 +1,7 @@
+.intro {
+  margin-block-start: var(--space-section);
+
+  h1 + p {
+    margin-block-start: var(--space-l);
+  }
+}

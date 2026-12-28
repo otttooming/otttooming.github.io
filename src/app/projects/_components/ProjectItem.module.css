@@ -1,0 +1,30 @@
+.item {
+  display: grid;
+  align-items: center;
+  gap: var(--space-l);
+  padding: 16px;
+  background: var(--color-surface);
+
+  @media (width >= 30em) {
+    padding: 32px;
+  }
+
+  @media (width >= 48em) {
+    grid-template-columns: 1fr 1fr;
+    padding: 48px;
+    border-radius: 16px;
+
+    /* Pictures alternate between the left and the right side. */
+    &:nth-child(even) .picture {
+      order: 1;
+    }
+  }
+
+  h2 {
+    margin-block-start: var(--space-s);
+  }
+}
+
+.picture {
+  min-inline-size: 0;
+}

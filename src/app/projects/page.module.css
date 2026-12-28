@@ -1,0 +1,19 @@
+.list {
+  --width: 1048px;
+
+  display: grid;
+  gap: 32px;
+  margin-block-start: var(--space-section);
+
+  @media (width < 48em) {
+    --gutter: 0px;
+  }
+
+  @media (width >= 30em) {
+    gap: 64px;
+  }
+
+  @media (width >= 48em) {
+    gap: 128px;
+  }
+}

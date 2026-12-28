@@ -1,0 +1,11 @@
+.default {
+  block-size: 16px;
+}
+
+.medium {
+  block-size: 24px;
+}
+
+.large {
+  block-size: 32px;
+}
