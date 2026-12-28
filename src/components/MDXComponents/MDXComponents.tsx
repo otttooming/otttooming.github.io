@@ -5,7 +5,7 @@ import { getIsDocument } from '../../utils/getLinkType';
 import { getURISafeString } from '../../utils/getURISafeString';
 import Illustration from '../Illustration/';
 import MasonryGallery from '../MasonryGallery/MasonryGallery';
-import { PieChart } from '../PieChart';
+import { PieChart } from '../PieChart/PieChart';
 import {
   AnchorHTMLAttributes,
   HTMLAttributes,
