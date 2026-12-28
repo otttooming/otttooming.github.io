@@ -6,7 +6,7 @@ import { technologies } from '../../content/content';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: 'Technologies | Personal portfolio - Ott',
+  title: 'Technologies',
   description: 'Tech stack that I currently use',
 };
 

@@ -5,6 +5,26 @@
   margin-block-start: var(--space-section);
 }
 
+/* Sits on the bottom edge of the picture. */
+.link {
+  position: absolute;
+  inset-block-end: -16px;
+  inset-inline-start: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-control);
+  background: #edf2f7;
+  color: #1a202c;
+  font-size: 14px;
+
+  &:hover {
+    background: #e2e8f0;
+  }
+}
+
 .header {
   margin-block: var(--space-section);
 

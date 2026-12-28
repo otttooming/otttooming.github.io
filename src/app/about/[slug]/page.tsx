@@ -11,7 +11,7 @@ export const dynamicParams = false;
 export const generateStaticParams = () => about.map(({ slug }) => ({ slug }));
 
 export const metadata: Metadata = {
-  title: 'About me | Personal portfolio - Ott',
+  title: 'About me',
 };
 
 export default async function AboutPage({

@@ -73,6 +73,10 @@
   min-block-size: min(100svh, 768px);
 }
 
+.passions {
+  padding-block-start: 45px;
+}
+
 .experience {
   --width: 1280px;
   --gutter: 0px;

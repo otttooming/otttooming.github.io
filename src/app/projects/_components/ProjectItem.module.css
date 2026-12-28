@@ -28,3 +28,11 @@
 .picture {
   min-inline-size: 0;
 }
+
+.excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-block-start: var(--space-s);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}

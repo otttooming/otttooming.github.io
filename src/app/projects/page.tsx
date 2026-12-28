@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import CoverImage from '../../components/CoverImage/CoverImage';
 import Layout from '../../components/Layout/Layout';
 import { PageIntro } from '../../components/PageIntro/PageIntro';
 import { projects } from '../../content/content';
@@ -7,7 +6,7 @@ import { ProjectItem } from './_components/ProjectItem';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: 'Projects | Personal portfolio - Ott',
+  title: 'Projects',
 };
 
 export default function Projects() {
@@ -27,26 +26,12 @@ export default function Projects() {
       </PageIntro>
 
       <ol className={styles.list}>
-        {projects.map(({ slug, path, title, kind, company, featured }, index) => (
+        {projects.map((project, index) => (
           <ProjectItem
-            key={slug}
-            slug={slug}
-            title={title}
-            kind={kind}
-            company={company}
-          >
-            <CoverImage
-              src={`${path}/${featured.src}`}
-              height={featured.height}
-              width={featured.width}
-              background={featured.background}
-              alt={title}
-              fit={featured.fit}
-              variant="list"
-              sizes="(width >= 48em) 463px, 100vw"
-              preload={index === 0}
-            />
-          </ProjectItem>
+            key={project.slug}
+            project={project}
+            preload={index === 0}
+          />
         ))}
       </ol>
     </Layout.Breakout>

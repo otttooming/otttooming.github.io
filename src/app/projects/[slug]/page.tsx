@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import CoverImage from '../../../components/CoverImage/CoverImage';
+import { ExternalLink } from '../../../components/Icons/Icons';
 import Layout from '../../../components/Layout/Layout';
 import Logo from '../../../components/Logo/Logo';
 import { MDXContent } from '../../../components/MDXContent/MDXContent';
@@ -24,16 +25,14 @@ const getProject = async (params: Props['params']) => {
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { title } = await getProject(params);
+  const { title, excerpt } = await getProject(params);
 
-  return {
-    title: `${title} | Personal portfolio - Ott`,
-  };
+  return { title, description: excerpt };
 }
 
 export default async function ProjectPage({ params }: Props) {
   const project = await getProject(params);
-  const { title, company, kind, tech, path, featured } = project;
+  const { title, link, company, kind, tech, path, featured } = project;
   const { src, height, width, background, fit } = featured;
 
   return (
@@ -51,6 +50,16 @@ export default async function ProjectPage({ params }: Props) {
             sizes="(width >= 64em) 992px, 100vw"
             preload={true}
           />
+
+          <a
+            href={link}
+            className={styles.link}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Link to project
+            <ExternalLink size={16} />
+          </a>
         </figure>
 
         <header className={styles.header}>

@@ -26,7 +26,7 @@ const Profile = ({
 );
 
 export const metadata: Metadata = {
-  title: 'Home | Personal portfolio - Ott',
+  title: 'Home',
 };
 
 const IndexPage = () => (
@@ -70,7 +70,7 @@ const IndexPage = () => (
       </div>
     </section>
 
-    <section className={styles.segment}>
+    <section className={`${styles.segment} ${styles.passions}`}>
       <h2 className={styles.title}>
         <em>Passions</em>
         <strong>Animal welfare</strong> and my cats and dogs specifically
