@@ -1,13 +1,5 @@
-import * as React from 'react';
-
-const Pipedrive = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    id="logo-pipedrive"
-    viewBox="0 0 668 152"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    {...props}
-  >
+const Pipedrive = (props: React.ComponentProps<'svg'>) => (
+  <svg viewBox="0 0 668 152" fill="none" {...props}>
     <path
       fillRule="evenodd"
       clipRule="evenodd"

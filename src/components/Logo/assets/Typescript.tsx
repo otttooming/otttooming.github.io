@@ -1,15 +1,5 @@
-import * as React from 'react';
-
-const Typescript = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    id="tech-typescript"
-    viewBox="0 0 256 256"
-    version="1.1"
-    xmlns="http://www.w3.org/2000/svg"
-    xmlnsXlink="http://www.w3.org/1999/xlink"
-    preserveAspectRatio="xMidYMid"
-    {...props}
-  >
+const Typescript = (props: React.ComponentProps<'svg'>) => (
+  <svg viewBox="0 0 256 256" preserveAspectRatio="xMidYMid" {...props}>
     <g>
       <polygon
         fill="#007ACC"

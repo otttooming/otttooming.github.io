@@ -10,36 +10,24 @@ import ReactLogoAsset from './assets/ReactLogo';
 import ReduxAsset from './assets/Redux';
 import TypescriptAsset from './assets/Typescript';
 
-export const Voog = (props: React.ComponentProps<'svg'>) => (
-  <VoogAsset aria-label="Voog" {...props} />
-);
-export const Pipedrive = (props: React.ComponentProps<'svg'>) => (
-  <PipedriveAsset aria-label="Pipedrive" {...props} />
-);
-export const Iglu = (props: React.ComponentProps<'svg'>) => (
-  <IgluAsset aria-label="Iglu" {...props} />
-);
-export const Gtap = (props: React.ComponentProps<'svg'>) => (
-  <GtapAsset aria-label="gotoAndPlay" {...props} />
-);
-export const Pethealth = (props: React.ComponentProps<'svg'>) => (
-  <PethealthAsset aria-label="Pethealth" {...props} />
-);
-export const Khk = (props: React.ComponentProps<'svg'>) => (
-  <KhkAsset aria-label="Tartu KHK" {...props} />
-);
-export const Gatsby = (props: React.ComponentProps<'svg'>) => (
-  <GatsbyAsset aria-label="Gatsby" {...props} />
-);
-export const GraphQL = (props: React.ComponentProps<'svg'>) => (
-  <GraphqlAsset aria-label="GraphQL" {...props} />
-);
-export const React = (props: React.ComponentProps<'svg'>) => (
-  <ReactLogoAsset aria-label="React" {...props} />
-);
-export const Redux = (props: React.ComponentProps<'svg'>) => (
-  <ReduxAsset aria-label="Redux" {...props} />
-);
-export const TypeScript = (props: React.ComponentProps<'svg'>) => (
-  <TypescriptAsset aria-label="TypeScript" {...props} />
-);
+type LogoProps = React.ComponentProps<'svg'>;
+
+const createLogo = (Asset: React.ComponentType<LogoProps>, name: string) => {
+  const Logo = (props: LogoProps) => (
+    <Asset role="img" aria-label={name} {...props} />
+  );
+
+  return Logo;
+};
+
+export const Voog = createLogo(VoogAsset, 'Voog');
+export const Pipedrive = createLogo(PipedriveAsset, 'Pipedrive');
+export const Iglu = createLogo(IgluAsset, 'Iglu');
+export const Gtap = createLogo(GtapAsset, 'gotoAndPlay');
+export const Pethealth = createLogo(PethealthAsset, 'Pethealth');
+export const Khk = createLogo(KhkAsset, 'Tartu KHK');
+export const Gatsby = createLogo(GatsbyAsset, 'Gatsby');
+export const GraphQL = createLogo(GraphqlAsset, 'GraphQL');
+export const React = createLogo(ReactLogoAsset, 'React');
+export const Redux = createLogo(ReduxAsset, 'Redux');
+export const TypeScript = createLogo(TypescriptAsset, 'TypeScript');
