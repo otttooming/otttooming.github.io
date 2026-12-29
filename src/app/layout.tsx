@@ -5,13 +5,16 @@ import { restoreThemeScript } from '../components/DarkMode/theme';
 import Footer from '../components/Footer/Footer';
 import Header from '../components/Header';
 import { SITE_NAME, SITE_URL } from '../constants/site';
+import portrait from '../images/portrait-ott.jpg';
+import { getSharing } from '../utils/getSharing';
 import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
-  openGraph: { type: 'website', siteName: SITE_NAME },
-  twitter: { card: 'summary', creator: '@OttTooming' },
+  // The address of the page itself, for search engines that find a copy.
+  alternates: { canonical: './' },
+  ...getSharing(portrait, SITE_NAME, 'summary'),
 };
 
 export const viewport: Viewport = {

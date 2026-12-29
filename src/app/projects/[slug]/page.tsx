@@ -8,6 +8,7 @@ import { MDXContent } from '../../../components/MDXContent/MDXContent';
 import TagList from '../../../components/TagList/TagList';
 import { techTags } from '../../../constants/tech';
 import { projects } from '../../../content/content';
+import { getSharing } from '../../../utils/getSharing';
 import { truncate } from '../../../utils/truncate';
 import { ProjectHeader } from '../_components/ProjectHeader';
 import styles from './page.module.css';
@@ -26,9 +27,14 @@ const getProject = async (params: Props['params']) => {
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { title, excerpt } = await getProject(params);
+  const { title, excerpt, path, images, featured } = await getProject(params);
+  const cover = { src: `${path}/${featured.src}`, ...images[featured.src] };
 
-  return { title, description: truncate(excerpt, 155) };
+  return {
+    title,
+    description: truncate(excerpt, 155),
+    ...getSharing(cover, title, 'summary_large_image'),
+  };
 }
 
 export default async function ProjectPage({ params }: Props) {

@@ -5,7 +5,10 @@ import HexGrid from '../components/HexGrid/HexGrid';
 import { GitHub, Linkedin, Twitter } from '../components/Icons/Icons';
 import Layout from '../components/Layout/Layout';
 import { Portrait } from '../components/Portrait/Portrait';
-import { SITE_NAME } from '../constants/site';
+import { SITE_NAME, SITE_URL } from '../constants/site';
+import { socialTags } from '../constants/social';
+import portrait from '../images/portrait-ott.jpg';
+import { getPreviewUrl } from '../utils/getSharing';
 import styles from './page.module.css';
 
 const Profile = ({
@@ -32,8 +35,27 @@ export const metadata: Metadata = {
   description: `${SITE_NAME} is a front-end developer, passionate about TypeScript, React, NodeJS, GraphQL and statically typed languages in general.`,
 };
 
+/** Tells search engines who this site is about, see https://schema.org/ProfilePage. */
+const PROFILE = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: SITE_NAME,
+    jobTitle: 'Front-end developer',
+    url: SITE_URL,
+    image: `${SITE_URL}${getPreviewUrl(portrait.src)}`,
+    sameAs: Object.values(socialTags).map(({ url }) => url),
+  },
+};
+
 const IndexPage = () => (
   <Layout.Breakout as="main">
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(PROFILE) }}
+    />
+
     <section className={styles.hero}>
       <div className={styles.card}>
         <div>
