@@ -24,6 +24,7 @@
         "useImportType": "error"
       },
       "suspicious": {
+        "noArrayIndexKey": "off",
         "noImportCycles": "error",
         "noEvolvingTypes": "error"
       },

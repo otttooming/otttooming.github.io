@@ -50,8 +50,8 @@ export const MDXContent = ({ entry }: { entry: Entry }) => {
           <MasonryGallery images={getImages(children)} />
         ),
         Illustration: ({ children }: PropsWithChildren) =>
-          getImages(children).map((image) => (
-            <Illustration key={image.src} image={image} />
+          getImages(children).map((image, index) => (
+            <Illustration key={index} image={image} />
           )),
       }}
     />
