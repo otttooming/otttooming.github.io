@@ -1,3 +1,8 @@
+/* Lines of up to 80 characters are easier to read. */
+.page {
+  --width: 40rem;
+}
+
 .cover {
   --width: 1024px;
 

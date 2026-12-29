@@ -30,7 +30,7 @@ export default async function AboutPage({ params }: Props) {
   const { illustration, alt } = entry.featured;
 
   return (
-    <main>
+    <main className={styles.page}>
       <Layout.Breakout as="article">
         <figure className={styles.cover}>
           <CoverImage
