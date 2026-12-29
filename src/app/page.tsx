@@ -45,7 +45,7 @@ const PROFILE = {
     jobTitle: 'Front-end developer',
     url: SITE_URL,
     image: `${SITE_URL}${getPreviewUrl(portrait.src)}`,
-    sameAs: Object.values(socialTags).map(({ url }) => url),
+    sameAs: socialTags.map(({ url }) => url),
   },
 };
 

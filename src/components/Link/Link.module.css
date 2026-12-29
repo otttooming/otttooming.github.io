@@ -2,28 +2,6 @@
   display: block;
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-s);
-  block-size: 1.5rem;
-  padding-inline: var(--space-s);
-  border-radius: var(--radius-control);
-  background: var(--color-control);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.2;
-  white-space: nowrap;
-
-  > svg {
-    flex-shrink: 0;
-  }
-
-  &:hover {
-    background: var(--color-control-hover);
-  }
-}
-
 .text {
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);

@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: Props) {
 
           <ProjectHeader as="h1" title={title} kind={kind} />
 
-          <TagList tags={tech} mapping={techTags} />
+          <TagList tags={tech.map((slug) => ({ title: techTags[slug] }))} />
         </header>
 
         <MDXContent entry={project} />

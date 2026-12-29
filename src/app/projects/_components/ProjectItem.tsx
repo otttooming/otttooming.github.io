@@ -19,18 +19,17 @@ export const ProjectItem = ({ project, preload }: Props) => {
   return (
     <li className={styles.item}>
       <div className={styles.picture}>
-        <Link href={`/projects/${slug}`}>
-          <CoverImage
-            src={`${path}/${featured.src}`}
-            {...images[featured.src]}
-            background={featured.background}
-            alt={title}
-            fit={featured.fit}
-            variant="list"
-            sizes="(width >= 48em) 463px, 100vw"
-            preload={preload}
-          />
-        </Link>
+        <CoverImage
+          src={`${path}/${featured.src}`}
+          {...images[featured.src]}
+          background={featured.background}
+          // The title next to it says the same.
+          alt=""
+          fit={featured.fit}
+          variant="list"
+          sizes="(width >= 48em) 463px, 100vw"
+          preload={preload}
+        />
       </div>
 
       <div>

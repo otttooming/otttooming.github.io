@@ -3,3 +3,25 @@
   flex-wrap: wrap;
   gap: var(--space-s);
 }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  block-size: 1.5rem;
+  padding-inline: var(--space-s);
+  border-radius: var(--radius-control);
+  background: var(--color-control);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  white-space: nowrap;
+
+  > svg {
+    flex-shrink: 0;
+  }
+
+  &:any-link:hover {
+    background: var(--color-control-hover);
+  }
+}

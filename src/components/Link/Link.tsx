@@ -6,7 +6,7 @@ import styles from './Link.module.css';
 
 type Props = {
   href: string;
-  variant?: 'base' | 'button' | 'text';
+  variant?: 'base' | 'text';
 };
 
 /** Keeps the icon on the same line as the last word. */
@@ -48,16 +48,7 @@ export const Link = ({
         target="_blank"
         rel="noopener noreferrer"
       >
-        {variant === 'text' && withIcon(children)}
-
-        {variant === 'button' && (
-          <>
-            {children}
-            <ExternalLink size={14} />
-          </>
-        )}
-
-        {variant === 'base' && children}
+        {variant === 'text' ? withIcon(children) : children}
       </a>
     );
   }

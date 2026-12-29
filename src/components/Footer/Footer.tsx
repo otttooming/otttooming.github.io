@@ -1,13 +1,11 @@
-import { Social, socialTags } from '../../constants/social';
+import { socialTags } from '../../constants/social';
 import TagList from '../TagList/TagList';
 import styles from './Footer.module.css';
-
-const SOCIAL_PROFILES = [Social.GITHUB, Social.LINKEDIN, Social.TWITTER];
 
 const Footer = () => {
   return (
     <footer className={styles.footer}>
-      <TagList tags={SOCIAL_PROFILES} mapping={socialTags} />
+      <TagList tags={socialTags} />
 
       <small>
         <span className={styles.copyleft}>©</span>
