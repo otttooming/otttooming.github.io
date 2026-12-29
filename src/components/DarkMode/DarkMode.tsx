@@ -1,14 +1,12 @@
-'use client';
-
 import styles from './DarkMode.module.css';
-import { toggleTheme } from './theme';
 
+/** The script in `theme.ts` handles the click. */
 const DarkMode = () => (
   <button
     type="button"
     className={styles.button}
-    onClick={toggleTheme}
     aria-label="Toggle dark mode"
+    data-toggle-theme
   >
     <span className={styles.icon} />
   </button>

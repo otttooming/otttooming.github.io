@@ -9,6 +9,11 @@
   &:hover {
     background: var(--color-control-hover);
   }
+
+  /* The system then picks all colors, so the theme makes no difference. */
+  @media (forced-colors: active) {
+    display: none;
+  }
 }
 
 /* A moon that turns into a sun. The 0.1px of blur prevents a flicker while it changes. */

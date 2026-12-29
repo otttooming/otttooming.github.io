@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Montserrat } from 'next/font/google';
 import { PropsWithChildren } from 'react';
-import { restoreThemeScript } from '../components/DarkMode/theme';
+import { themeScript } from '../components/DarkMode/theme';
 import Footer from '../components/Footer/Footer';
 import Header from '../components/Header';
 import { SITE_NAME, SITE_URL } from '../constants/site';
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
     // The script below can add an attribute to this element before React starts.
     <html lang="en" className={montserrat.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: restoreThemeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <Header />
