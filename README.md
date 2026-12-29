@@ -5,16 +5,16 @@ and React.
 
 ## Commands
 
-Needs the Node.js version in `.nvmrc`.
+Needs [pnpm](https://pnpm.io) 12 and the Node.js version in `.nvmrc`.
 
-| Command         | What it does                                    |
-| --------------- | ----------------------------------------------- |
-| `npm ci`        | Installs exactly what is in `package-lock.json` |
-| `npm run dev`   | Starts a development server                     |
-| `npm run build` | Builds the site                                 |
-| `npm start`     | Serves the build                                |
-| `npm run lint`  | Checks code style and types, changes nothing    |
-| `npm run fix`   | Fixes code style                                |
+| Command        | What it does                                 |
+| -------------- | -------------------------------------------- |
+| `pnpm install` | Installs what is in `pnpm-lock.yaml`         |
+| `pnpm dev`     | Starts a development server                  |
+| `pnpm build`   | Builds the site                              |
+| `pnpm start`   | Serves the build                             |
+| `pnpm lint`    | Checks code style and types, changes nothing |
+| `pnpm fix`     | Fixes code style                             |
 
 ## Content
 
@@ -37,5 +37,6 @@ version of December 2020. To go live, replace `"git": { … }` in
 
 ## Dependencies
 
-`.npmrc` blocks install scripts, and only accepts versions that are at least a
-week old. GitHub Actions looks for known vulnerabilities every week.
+pnpm does not run install scripts of packages, and `pnpm-workspace.yaml` only
+accepts versions that are at least a week old. GitHub Actions looks for known
+vulnerabilities every week.

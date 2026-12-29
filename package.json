@@ -40,6 +40,13 @@
   "engines": {
     "node": "26.x"
   },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.x",
+      "onFail": "download"
+    }
+  },
   "browserslist": [
     "baseline widely available"
   ]

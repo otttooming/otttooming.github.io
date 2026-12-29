@@ -1,0 +1,9 @@
+# Only accept versions that have been public for a week, in minutes, so that
+# hijacked releases are found and pulled before they can reach this project.
+minimumReleaseAge: 10080
+
+# Refuse a release that has weaker proof of its origin than the ones before it.
+trustPolicy: no-downgrade
+
+# Pin exact versions in package.json.
+saveExact: true
