@@ -5,6 +5,7 @@ import HexGrid from '../components/HexGrid/HexGrid';
 import { GitHub, Linkedin, Twitter } from '../components/Icons/Icons';
 import Layout from '../components/Layout/Layout';
 import { Portrait } from '../components/Portrait/Portrait';
+import { SITE_NAME } from '../constants/site';
 import styles from './page.module.css';
 
 const Profile = ({
@@ -26,7 +27,9 @@ const Profile = ({
 );
 
 export const metadata: Metadata = {
-  title: 'Home',
+  // The template in the layout does not apply here, as both are in one folder.
+  title: `${SITE_NAME} | Front-end developer`,
+  description: `${SITE_NAME} is a front-end developer, passionate about TypeScript, React, NodeJS, GraphQL and statically typed languages in general.`,
 };
 
 const IndexPage = () => (
