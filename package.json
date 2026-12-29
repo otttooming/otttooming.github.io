@@ -30,7 +30,7 @@
     "lint": "biome check . && next typegen && tsc",
     "start": "next start",
     "fix": "biome check --write .",
-    "test": "next build && node --test tests/site.test.ts"
+    "test": "next build && node --test tests/*.test.ts"
   },
   "repository": {
     "type": "git",

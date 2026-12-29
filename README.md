@@ -15,7 +15,7 @@ Needs [pnpm](https://pnpm.io) 12 and the Node.js version in `.nvmrc`.
 | `pnpm start`   | Serves the build                             |
 | `pnpm lint`    | Checks code style and types, changes nothing |
 | `pnpm fix`     | Fixes code style                             |
-| `pnpm test`    | Builds the site and follows every link on it |
+| `pnpm test`    | Builds the site, checks all links and styles |
 
 ## Content
 
