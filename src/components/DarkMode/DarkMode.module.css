@@ -5,6 +5,7 @@
   block-size: var(--control-size);
   border-radius: var(--radius-control);
   background: var(--color-control);
+  transition: background 0.25s;
 
   &:hover {
     background: var(--color-control-hover);

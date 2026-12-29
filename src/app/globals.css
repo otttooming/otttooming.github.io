@@ -153,13 +153,16 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      /* biome-ignore lint/complexity/noImportantStyles: has to win from every component */
-      animation: none !important;
-      /* biome-ignore lint/complexity/noImportantStyles: has to win from every component */
-      transition: none !important;
+    /* The theme button may still change. It is small, and only moves on a click. */
+    :not([data-toggle-theme], [data-toggle-theme] *) {
+      &,
+      &::before,
+      &::after {
+        /* biome-ignore lint/complexity/noImportantStyles: has to win from every component */
+        animation: none !important;
+        /* biome-ignore lint/complexity/noImportantStyles: has to win from every component */
+        transition: none !important;
+      }
     }
   }
 }
