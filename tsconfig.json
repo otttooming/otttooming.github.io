@@ -10,7 +10,8 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
 
-    // As strict as TypeScript gets.
+    // As strict as TypeScript gets. Biome finds unused code, as TypeScript would
+    // also report the files that `next dev` generates.
     "strict": true,
     "allowJs": false,
     "allowUnreachableCode": false,
@@ -22,8 +23,6 @@
     "noImplicitReturns": true,
     "noUncheckedIndexedAccess": true,
     "noUncheckedSideEffectImports": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
     "verbatimModuleSyntax": true,
 
     // The types of @next/mdx need packages that this project does not have.
