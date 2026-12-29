@@ -1,7 +1,7 @@
-import NextLink from 'next/link';
 import DarkMode from './DarkMode/DarkMode';
 import styles from './Header.module.css';
 import { BookOpen, Tool, User, Wind } from './Icons/Icons';
+import { NavLink } from './NavLink/NavLink';
 
 const PAGES = [
   { href: '/about/me', label: 'About', Icon: User },
@@ -11,21 +11,25 @@ const PAGES = [
 
 const Header = () => (
   <header>
+    <a href="#content" className={styles.skip}>
+      Skip to content
+    </a>
+
     <nav>
       <ul className={styles.list}>
         <li>
-          <NextLink href="/" className={styles.link}>
+          <NavLink href="/" className={styles.link}>
             <Wind />
             Ott
-          </NextLink>
+          </NavLink>
         </li>
 
         {PAGES.map(({ href, label, Icon }) => (
           <li key={href}>
-            <NextLink href={href} className={styles.link}>
+            <NavLink href={href} className={styles.link}>
               <Icon />
               <span className={styles.label}>{label}</span>
-            </NextLink>
+            </NavLink>
           </li>
         ))}
 

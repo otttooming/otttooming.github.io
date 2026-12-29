@@ -39,7 +39,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
       </head>
       <body>
         <Header />
-        {children}
+        <div id="content">{children}</div>
         <Footer />
       </body>
     </html>

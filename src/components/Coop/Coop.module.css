@@ -1,6 +1,6 @@
 .list {
   display: flex;
-  flex-flow: row-reverse wrap;
+  flex-wrap: wrap;
   justify-content: center;
 }
 

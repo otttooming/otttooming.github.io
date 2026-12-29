@@ -1,3 +1,18 @@
+/* Only the Tab key brings this link into view. */
+.skip {
+  position: absolute;
+  z-index: 1;
+  inset: var(--space-s) auto auto var(--space-s);
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-control);
+  background: var(--color-text);
+  color: var(--color-page);
+
+  &:not(:focus) {
+    translate: 0 -200%;
+  }
+}
+
 .list {
   display: flex;
   align-items: center;
@@ -16,11 +31,14 @@
 }
 
 .link {
+  --padding: var(--space-s);
+
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.5rem;
   block-size: 2.5rem;
-  padding-inline: var(--space-s);
+  padding-inline: var(--padding);
   border-radius: var(--radius-control);
   font-weight: var(--font-weight-semibold);
   line-height: 1.2;
@@ -30,12 +48,20 @@
     background: var(--color-control);
   }
 
+  /* A line below the current page. */
+  &[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset: auto var(--padding) 0.25rem;
+    border-block-end: 2px solid;
+  }
+
   > svg {
     flex-shrink: 0;
   }
 
   @media (width >= 30em) {
-    padding-inline: var(--space-m);
+    --padding: var(--space-m);
   }
 }
 

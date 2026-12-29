@@ -26,10 +26,10 @@ const CompanyLogo = ({ href, logo: Logo, maxWidth }: CompanyLogoProps) => {
 };
 
 const COMPANIES = [
-  { href: 'https://play.ee/', logo: Gtap, maxWidth: 250 },
-  { href: 'https://www.voog.com/', logo: Voog, maxWidth: 150 },
-  { href: 'https://www.iglu.ee/', logo: Iglu, maxWidth: 150 },
   { href: 'https://www.pipedrive.com/', logo: Pipedrive, maxWidth: 250 },
+  { href: 'https://www.iglu.ee/', logo: Iglu, maxWidth: 150 },
+  { href: 'https://www.voog.com/', logo: Voog, maxWidth: 150 },
+  { href: 'https://play.ee/', logo: Gtap, maxWidth: 250 },
 ] as const;
 
 const Coop = () => {
