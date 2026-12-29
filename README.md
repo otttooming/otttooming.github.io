@@ -1,4 +1,4 @@
-# otttooming.github.com
+# otttooming.github.io
 
 The source of [tooming.me](https://tooming.me), a static site built with Next.js
 and React.

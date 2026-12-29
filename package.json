@@ -1,6 +1,6 @@
 {
   "name": "otttooming.github.io",
-  "private": false,
+  "private": true,
   "type": "module",
   "description": "Personal portfolio",
   "version": "0.1.0",
