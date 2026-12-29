@@ -20,28 +20,37 @@
 
 .header {
   grid-area: 1 / 1 / 2 / -1;
-  display: flex;
+  display: grid;
   align-items: center;
-  block-size: 320px;
-  overflow: auto hidden;
-  scrollbar-width: none;
+  justify-items: center;
+  gap: 32px;
+  padding: 32px 16px;
   color: #fff;
+
+  @media (width >= 48em) {
+    grid-template-columns: 192px 1fr;
+    padding: 48px 64px 48px 32px;
+  }
 }
 
 .logo {
-  flex-shrink: 0;
   inline-size: 96px;
-  margin-inline: 96px 64px;
 }
 
 .projects {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
-  padding-inline-end: 16px;
-}
+  inline-size: 100%;
 
-.project {
-  inline-size: 320px;
+  @media (width >= 48em) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* The usual color is hard to see on these backgrounds. */
+  a:focus-visible {
+    outline-color: currentColor;
+  }
 }
 
 .content {

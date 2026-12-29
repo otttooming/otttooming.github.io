@@ -1,5 +1,6 @@
 import { projects, Technology } from '../../content/content';
 import CoverImage from '../CoverImage/CoverImage';
+import { Link } from '../Link/Link';
 import * as Logos from '../Logo/Logos';
 import { MDXContent } from '../MDXContent/MDXContent';
 import styles from './Card.module.css';
@@ -21,32 +22,29 @@ const Card = ({ technology }: { technology: Technology }) => {
         { '--card-background': featured.background } as React.CSSProperties
       }
     >
-      <section
-        className={styles.header}
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: lets keyboards scroll the pictures
-        tabIndex={0}
-        aria-label={`Projects with ${title}`}
-      >
+      <div className={styles.header}>
         <div className={styles.logo}>{Logo && <Logo />}</div>
 
-        <ul className={styles.projects}>
+        <ul className={styles.projects} aria-label={`Projects with ${title}`}>
           {projects
             .filter(({ tech }) => tech.some((tag) => tag === slug))
             .map(({ slug, title, path, images, featured }) => (
-              <li key={slug} className={styles.project}>
-                <CoverImage
-                  alt={title}
-                  src={`${path}/${featured.src}`}
-                  background={featured.background}
-                  {...images[featured.src]}
-                  sizes="320px"
-                  fit={featured.fit}
-                  variant="card"
-                />
+              <li key={slug}>
+                <Link href={`/projects/${slug}`}>
+                  <CoverImage
+                    alt={title}
+                    src={`${path}/${featured.src}`}
+                    background={featured.background}
+                    {...images[featured.src]}
+                    sizes="(width >= 48em) 232px, 45vw"
+                    fit={featured.fit}
+                    variant="card"
+                  />
+                </Link>
               </li>
             ))}
         </ul>
-      </section>
+      </div>
 
       <div className={styles.content}>
         <h2>
