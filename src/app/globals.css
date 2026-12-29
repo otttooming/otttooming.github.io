@@ -46,9 +46,12 @@
     --space-xl: 2.5rem;
     --space-section: 80px;
 
+    --control-size: 2.5rem;
+
     --radius-s: 0.25rem;
     --radius-control: 0.375rem;
     --radius-m: 0.5rem;
+    --radius-l: 16px;
 
     --font-size-xs: 0.75rem;
     --font-size-l: 1.25rem;
@@ -66,8 +69,8 @@
     --color-overline: light-dark(#243343, rgb(255 255 255 / 0.92));
     --color-control: light-dark(#edf2f7, rgb(255 255 255 / 0.08));
     --color-control-hover: light-dark(#e2e8f0, rgb(255 255 255 / 0.16));
-    --color-focus: light-dark(#2b6cb0, #63b3ed);
 
+    --outline-focus: 3px solid light-dark(#2b6cb0, #63b3ed);
     --shadow-image: 5px 25px 40px rgb(0 0 0 / 0.2);
 
     /* Follows the system until a visitor picks a theme with the toggle. */
@@ -145,7 +148,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-focus);
+    outline: var(--outline-focus);
     outline-offset: 2px;
   }
 

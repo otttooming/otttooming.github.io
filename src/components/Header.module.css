@@ -36,8 +36,8 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  block-size: 2.5rem;
+  gap: var(--space-s);
+  block-size: var(--control-size);
   padding-inline: var(--padding);
   border-radius: var(--radius-control);
   font-weight: var(--font-weight-semibold);

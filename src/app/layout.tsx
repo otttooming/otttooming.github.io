@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   ...getSharing(portrait, SITE_NAME, 'summary'),
 };
 
+/** The same colors as `--color-page`, for the bars of the browser. */
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#e8eaee' },

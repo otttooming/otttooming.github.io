@@ -26,7 +26,7 @@ const CoverImage = ({
   return (
     <div
       className={`${styles.cover} ${styles[variant]}`}
-      style={{ background: background ?? '#edf2f7' }}
+      style={{ background }}
     >
       <Image
         className={styles.image}

@@ -1,8 +1,8 @@
 .button {
   display: grid;
   place-items: center;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
+  inline-size: var(--control-size);
+  block-size: var(--control-size);
   border-radius: var(--radius-control);
   background: var(--color-control);
 
@@ -42,15 +42,16 @@
 
   &::after {
     inset: 8px;
+    color: #fff;
     box-shadow:
-      0 -23px 0 #fff,
-      0 23px 0 #fff,
-      23px 0 0 #fff,
-      -23px 0 0 #fff,
-      15px 15px 0 #fff,
-      -15px 15px 0 #fff,
-      15px -15px 0 #fff,
-      -15px -15px 0 #fff;
+      0 -23px,
+      0 23px,
+      23px 0,
+      -23px 0,
+      15px 15px,
+      -15px 15px,
+      15px -15px,
+      -15px -15px;
     transform: scale(0);
   }
 

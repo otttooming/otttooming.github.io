@@ -21,7 +21,7 @@
   @media (width >= 30em) {
     margin-block-end: 64px;
     padding-inline: 32px;
-    border-radius: 16px;
+    border-radius: var(--radius-l);
   }
 
   @media (width >= 48em) {

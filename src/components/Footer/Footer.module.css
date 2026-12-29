@@ -2,7 +2,7 @@
   display: grid;
   justify-items: center;
   gap: var(--space-m);
-  margin-block: calc(80px + var(--space-m)) 40px;
+  margin-block: calc(var(--space-section) + var(--space-m)) 40px;
 }
 
 .copyleft {

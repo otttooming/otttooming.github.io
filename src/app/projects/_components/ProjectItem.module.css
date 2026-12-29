@@ -13,7 +13,7 @@
   @media (width >= 48em) {
     grid-template-columns: 1fr 1fr;
     padding: 48px;
-    border-radius: 16px;
+    border-radius: var(--radius-l);
 
     /* Pictures alternate between the left and the right side. */
     &:nth-child(even) .picture {
@@ -37,7 +37,7 @@
   }
 
   &:has(a:focus-visible) {
-    outline: 3px solid var(--color-focus);
+    outline: var(--outline-focus);
     outline-offset: 2px;
   }
 }
