@@ -9,6 +9,7 @@ import TagList from '../../../components/TagList/TagList';
 import { techTags } from '../../../constants/tech';
 import { projects } from '../../../content/content';
 import { getSharing } from '../../../utils/getSharing';
+import { onPhones } from '../../../utils/onPhones';
 import { truncate } from '../../../utils/truncate';
 import { ProjectHeader } from '../_components/ProjectHeader';
 import styles from './page.module.css';
@@ -53,7 +54,7 @@ export default async function ProjectPage({ params }: Props) {
             background={background}
             fit={fit}
             variant="page"
-            sizes="(width >= 64em) 992px, 100vw"
+            sizes={`(width >= 64em) 992px, ${onPhones(100)}`}
             preload={true}
           />
 

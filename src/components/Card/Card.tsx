@@ -1,4 +1,5 @@
 import { projects, Technology } from '../../content/content';
+import { onPhones } from '../../utils/onPhones';
 import CoverImage from '../CoverImage/CoverImage';
 import { Link } from '../Link/Link';
 import * as Logos from '../Logo/Logos';
@@ -36,7 +37,7 @@ const Card = ({ technology }: { technology: Technology }) => {
                     src={`${path}/${featured.src}`}
                     background={featured.background}
                     {...images[featured.src]}
-                    sizes="(width >= 48em) 232px, 45vw"
+                    sizes={`(width >= 48em) 232px, ${onPhones(45)}`}
                     fit={featured.fit}
                     variant="card"
                   />

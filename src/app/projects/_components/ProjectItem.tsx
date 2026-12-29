@@ -2,6 +2,7 @@ import CoverImage from '../../../components/CoverImage/CoverImage';
 import { Link } from '../../../components/Link/Link';
 import Logo from '../../../components/Logo/Logo';
 import { Project } from '../../../content/content';
+import { onPhones } from '../../../utils/onPhones';
 import { truncate } from '../../../utils/truncate';
 import { ProjectHeader } from './ProjectHeader';
 import styles from './ProjectItem.module.css';
@@ -27,7 +28,7 @@ export const ProjectItem = ({ project, preload }: Props) => {
           alt=""
           fit={featured.fit}
           variant="list"
-          sizes="(width >= 48em) 463px, 100vw"
+          sizes={`(width >= 48em) 463px, ${onPhones(100)}`}
           preload={preload}
         />
       </div>

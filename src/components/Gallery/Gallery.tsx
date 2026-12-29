@@ -6,6 +6,7 @@ import ossu from '/public/content/persons/ossu/featured.jpeg';
 import tondu from '/public/content/persons/tondu/featured.jpeg';
 
 import Image from 'next/image';
+import { onPhones } from '../../utils/onPhones';
 import styles from './Gallery.module.css';
 
 const images = [
@@ -23,7 +24,11 @@ const Gallery = () => {
       {images.map(([alt, src]) => {
         return (
           <li key={alt} className={styles.item}>
-            <Image src={src} alt={alt} sizes="(width >= 60em) 256px, 55vw" />
+            <Image
+              src={src}
+              alt={alt}
+              sizes={`(width >= 60em) 280px, ${onPhones(55)}`}
+            />
           </li>
         );
       })}
