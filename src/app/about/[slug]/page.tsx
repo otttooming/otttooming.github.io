@@ -19,7 +19,7 @@ export default async function AboutPage({
 }: PageProps<'/about/[slug]'>) {
   const { slug } = await params;
   const entry = about.find((item) => item.slug === slug) ?? notFound();
-  const { illustration, height, width, alt } = entry.featured;
+  const { illustration, alt } = entry.featured;
 
   return (
     <main>
@@ -28,8 +28,7 @@ export default async function AboutPage({
           <CoverImage
             alt={alt}
             src={`${entry.path}/${illustration}`}
-            height={height}
-            width={width}
+            {...entry.images[illustration]}
             fit="contain"
             variant="illustration"
             sizes="100vw"

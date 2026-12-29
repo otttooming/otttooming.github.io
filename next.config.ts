@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: {
       '*.mdx': {
-        loaders: ['./tools/content-loader.mjs'],
+        loaders: ['./src/content/loader.mjs'],
         as: '*.mdx',
       },
     },

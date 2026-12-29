@@ -31,3 +31,13 @@ export const GraphQL = createLogo(GraphqlAsset, 'GraphQL');
 export const React = createLogo(ReactLogoAsset, 'React');
 export const Redux = createLogo(ReduxAsset, 'Redux');
 export const TypeScript = createLogo(TypescriptAsset, 'TypeScript');
+
+/** The companies that a project can have, and how tall their logo is. */
+export const companies = {
+  voog: [Voog, 'default'],
+  iglu: [Iglu, 'large'],
+  gtap: [Gtap, 'default'],
+  pipedrive: [Pipedrive, 'default'],
+  pethealth: [Pethealth, 'large'],
+  khk: [Khk, 'medium'],
+} as const;

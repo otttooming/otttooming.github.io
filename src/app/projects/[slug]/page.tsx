@@ -33,8 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Props) {
   const project = await getProject(params);
-  const { title, link, company, kind, tech, path, featured } = project;
-  const { src, height, width, background, fit } = featured;
+  const { title, link, company, kind, tech, path, images, featured } = project;
+  const { src, background, fit } = featured;
 
   return (
     <main>
@@ -43,8 +43,7 @@ export default async function ProjectPage({ params }: Props) {
           <CoverImage
             alt={title}
             src={`${path}/${src}`}
-            height={height}
-            width={width}
+            {...images[src]}
             background={background}
             fit={fit}
             variant="page"

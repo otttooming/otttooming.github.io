@@ -1,26 +1,12 @@
 import styles from './Logo.module.css';
-import { Gtap, Iglu, Khk, Pethealth, Pipedrive, Voog } from './Logos';
-
-type Size = 'default' | 'medium' | 'large';
-
-const LOGOS: Record<
-  string,
-  [React.ComponentType<{ className?: string }>, Size]
-> = {
-  voog: [Voog, 'default'],
-  iglu: [Iglu, 'large'],
-  gtap: [Gtap, 'default'],
-  pipedrive: [Pipedrive, 'default'],
-  pethealth: [Pethealth, 'large'],
-  khk: [Khk, 'medium'],
-};
+import { companies } from './Logos';
 
 type LogoProps = {
-  name: string;
+  name: keyof typeof companies;
 };
 
 const Logo = ({ name }: LogoProps) => {
-  const [Component, size] = LOGOS[name];
+  const [Component, size] = companies[name];
 
   return <Component className={styles[size]} />;
 };

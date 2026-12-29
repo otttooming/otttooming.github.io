@@ -31,15 +31,14 @@ const Card = ({ technology }: { technology: Technology }) => {
 
         <ul className={styles.projects}>
           {projects
-            .filter(({ tech }) => tech.includes(slug))
-            .map(({ slug, title, path, featured }) => (
+            .filter(({ tech }) => tech.some((tag) => tag === slug))
+            .map(({ slug, title, path, images, featured }) => (
               <li key={slug} className={styles.project}>
                 <CoverImage
                   alt={title}
                   src={`${path}/${featured.src}`}
                   background={featured.background}
-                  height={featured.height}
-                  width={featured.width}
+                  {...images[featured.src]}
                   sizes="320px"
                   fit={featured.fit}
                   variant="card"

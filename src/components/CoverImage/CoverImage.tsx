@@ -9,7 +9,7 @@ type Props = {
   sizes: string;
   /** How the image is used, which decides how tall it can get. */
   variant: 'page' | 'list' | 'card' | 'illustration';
-  background?: string | null;
+  background?: string;
   fit?: 'contain' | 'cover';
   preload?: boolean;
 };

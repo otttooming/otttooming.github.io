@@ -1,14 +1,29 @@
+import { companies } from '../components/Logo/Logos';
+import { kinds } from '../constants/kinds';
+import { techTags } from '../constants/tech';
+import {
+  type Field,
+  group,
+  keyOf,
+  listOf,
+  number,
+  oneOf,
+  optional,
+  text,
+  textLike,
+} from './fields';
+
 interface ImageSize {
   width: number;
   height: number;
 }
 
-/** What `tools/content-loader.mjs` and the MDX compiler make of a content file. */
-interface ContentModule<Frontmatter> {
+/** What `loader.mjs` and the MDX compiler make of a content file. */
+interface ContentModule {
   default: React.ComponentType<{
     components?: Record<string, React.ElementType>;
   }>;
-  frontmatter: Frontmatter;
+  frontmatter: unknown;
   excerpt: string;
   images: Record<string, ImageSize>;
 }
@@ -20,56 +35,81 @@ export type Entry<Frontmatter = unknown> = Frontmatter & {
   path: string;
   /** The first paragraph as plain text. */
   excerpt: string;
-  /** The size of every image in the text. */
+  /** The size of every image in the text and the frontmatter. */
   images: Record<string, ImageSize>;
-  Content: ContentModule<Frontmatter>['default'];
+  Content: ContentModule['default'];
 };
 
-export type Project = Entry<{
-  title: string;
-  date: string;
-  link: string;
-  company: string;
-  kind: string;
-  tech: string[];
-  featured: ImageSize & {
-    src: string;
-    background?: string | null;
-    fit?: 'contain' | 'cover';
-  };
-}>;
+const projectFields = group({
+  title: text,
+  date: textLike(/^\d{4}-\d{2}-\d{2}$/, '2026-12-31'),
+  link: textLike(/^https?:\/\//, 'https://tooming.me'),
+  company: keyOf(companies, 'src/components/Logo/Logos.tsx'),
+  kind: keyOf(kinds, 'src/constants/kinds.ts'),
+  tech: listOf(keyOf(techTags, 'src/constants/tech.ts')),
+  featured: group({
+    src: text,
+    background: optional(text),
+    fit: optional(oneOf('contain', 'cover')),
+  }),
+});
 
-export type Technology = Entry<{
-  title: string;
-  order: string;
-  featured: { background: string };
-}>;
+const technologyFields = group({
+  title: text,
+  order: number,
+  featured: group({ background: text }),
+});
 
-export type About = Entry<{
-  title: string;
-  featured: ImageSize & { illustration: string; alt: string };
-}>;
+const aboutFields = group({
+  title: text,
+  featured: group({ illustration: text, alt: text }),
+});
 
-const getEntries = <Type extends Entry>(
-  modules: Record<string, ContentModule<Omit<Type, keyof Entry>>>,
-) =>
-  Object.entries(modules).map(
-    ([file, { default: Content, frontmatter, excerpt, images }]) => {
-      const path = file.slice('/public'.length, -'/index.mdx'.length);
-      const slug = path.slice(path.lastIndexOf('/') + 1);
+export type Project = Entry<ReturnType<typeof projectFields>>;
+export type Technology = Entry<ReturnType<typeof technologyFields>>;
 
-      return { ...frontmatter, slug, path, excerpt, images, Content } as Type;
-    },
-  );
+const getFrontmatter = <Frontmatter>(
+  file: string,
+  { frontmatter }: ContentModule,
+  fields: Field<Frontmatter>,
+) => {
+  try {
+    return fields(frontmatter, '');
+  } catch (error) {
+    throw new Error(`${file.slice(1)}: ${(error as Error).message}`);
+  }
+};
 
-export const projects = getEntries<Project>(
+const getEntries = <Frontmatter>(
+  modules: Record<string, ContentModule>,
+  fields: Field<Frontmatter>,
+): Entry<Frontmatter>[] =>
+  Object.entries(modules).map(([file, module]) => {
+    const { default: Content, excerpt, images } = module;
+    const path = file.slice('/public'.length, -'/index.mdx'.length);
+    const slug = path.slice(path.lastIndexOf('/') + 1);
+
+    return {
+      ...getFrontmatter(file, module, fields),
+      slug,
+      path,
+      excerpt,
+      images,
+      Content,
+    };
+  });
+
+export const projects = getEntries(
   import.meta.glob('/public/content/projects/*/index.mdx', { eager: true }),
+  projectFields,
 ).toSorted((a, b) => b.date.localeCompare(a.date));
 
-export const technologies = getEntries<Technology>(
+export const technologies = getEntries(
   import.meta.glob('/public/content/technologies/*/index.mdx', { eager: true }),
-).toSorted((a, b) => Number(a.order) - Number(b.order));
+  technologyFields,
+).toSorted((a, b) => a.order - b.order);
 
-export const about = getEntries<About>(
+export const about = getEntries(
   import.meta.glob('/public/content/about/*/index.mdx', { eager: true }),
+  aboutFields,
 );

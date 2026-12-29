@@ -10,17 +10,23 @@ import { parse } from 'yaml';
  *
  * - `frontmatter`: the parsed YAML
  * - `excerpt`: the first paragraph as plain text
- * - `images`: the size of every image in the text, to reserve space for it
+ * - `images`: the size of every image in the text and the frontmatter, to
+ *   reserve space for it
  */
 export default async function contentLoader(source) {
+  // Turbopack keeps its results, and does not notice changes to this file itself.
+  this.addDependency(import.meta.filename);
+
   const [frontmatterBlock = '', yaml = ''] =
     /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(source) ?? [];
   const body = source.slice(frontmatterBlock.length);
 
+  const frontmatter = parse(yaml);
+
   const exports = {
-    frontmatter: parse(yaml),
+    frontmatter,
     excerpt: getExcerpt(body),
-    images: await getImageSizes(body, this),
+    images: await getImageSizes(getImages(body, frontmatter), this),
   };
 
   const code = Object.entries(exports).map(
@@ -46,12 +52,19 @@ function getExcerpt(body) {
 
 const IMAGE = /!\[[^\]]*\]\(([^)\s]+)\)/g;
 
-async function getImageSizes(body, { resourcePath, addDependency }) {
-  const names = new Set(Array.from(body.matchAll(IMAGE), ([, name]) => name));
+function getImages(body, frontmatter) {
+  const { src, illustration } = frontmatter?.featured ?? {};
+  const names = Array.from(body.matchAll(IMAGE), ([, name]) => name);
 
+  return new Set([src, illustration, ...names].filter(isText));
+}
+
+const isText = (value) => typeof value === 'string' && value !== '';
+
+async function getImageSizes(names, { resourcePath, addDependency }) {
   const sizes = Array.from(names, async (name) => {
     const file = path.join(path.dirname(resourcePath), name);
-    addDependency?.(file);
+    addDependency(file);
 
     return [name, await getImageSize(file)];
   });
@@ -63,7 +76,9 @@ async function getImageSize(file) {
   const size = await READERS[path.extname(file).toLowerCase()]?.(file);
 
   if (!size?.width || !size.height) {
-    throw new Error(`Could not read the size of ${file}`);
+    throw new Error(
+      `Could not read the size of ${file}. It has to be a PNG, JPEG or SVG`,
+    );
   }
 
   return size;

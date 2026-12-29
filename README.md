@@ -25,9 +25,29 @@ command changes these files.
 - `technologies/<name>`: a card on the technologies page
 - `persons/<name>`: the photos on the home page
 
-`tools/content-loader.mjs` reads the frontmatter and the image sizes, and
-Next.js compiles the text. MDX can use `<MasonryGallery>`, `<Illustration>`,
-`<PieChart>` and `<Socials>`.
+`src/content` reads them, and Next.js compiles the text. MDX can use
+`<MasonryGallery>`, `<Illustration>`, `<PieChart>` and `<Socials>`.
+
+A new project is a new folder in `projects`. Its name becomes the address, and
+its `index.mdx` starts with:
+
+```yaml
+---
+title: Anchorage
+date: "2015-06-01"
+link: https://anchorage.voog.com/
+company: voog # From src/components/Logo/Logos.tsx
+kind: template # From src/constants/kinds.ts
+tech: # From src/constants/tech.ts
+  - jquery
+featured:
+  src: featured.jpg
+  fit: contain # Optional, shows the whole picture
+  background: "#222" # Optional
+---
+```
+
+A mistake in a file stops the build, with a message that says what to change.
 
 ## Deploying
 

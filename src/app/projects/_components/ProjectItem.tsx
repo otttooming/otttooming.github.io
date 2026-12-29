@@ -13,7 +13,8 @@ type Props = {
 };
 
 export const ProjectItem = ({ project, preload }: Props) => {
-  const { title, slug, path, company, kind, excerpt, featured } = project;
+  const { title, slug, path, images, company, kind, excerpt, featured } =
+    project;
 
   return (
     <li className={styles.item}>
@@ -21,8 +22,7 @@ export const ProjectItem = ({ project, preload }: Props) => {
         <Link href={`/projects/${slug}`}>
           <CoverImage
             src={`${path}/${featured.src}`}
-            height={featured.height}
-            width={featured.width}
+            {...images[featured.src]}
             background={featured.background}
             alt={title}
             fit={featured.fit}
