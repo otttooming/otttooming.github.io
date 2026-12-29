@@ -1,6 +1,7 @@
 {
   "name": "otttooming.github.io",
   "private": false,
+  "type": "module",
   "description": "Personal portfolio",
   "version": "0.1.0",
   "author": "Ott Tooming <otttooming@gmail.com>",
@@ -28,7 +29,8 @@
     "dev": "next dev",
     "lint": "biome check . && next typegen && tsc",
     "start": "next start",
-    "fix": "biome check --write ."
+    "fix": "biome check --write .",
+    "test": "next build && node --test tests/site.test.ts"
   },
   "repository": {
     "type": "git",
