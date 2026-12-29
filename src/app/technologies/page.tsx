@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Card from '../../components/Card/Card';
 import Layout from '../../components/Layout/Layout';
 import { PageIntro } from '../../components/PageIntro/PageIntro';

@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Layout from '../../components/Layout/Layout';
 import { PageIntro } from '../../components/PageIntro/PageIntro';
 import { SITE_NAME } from '../../constants/site';

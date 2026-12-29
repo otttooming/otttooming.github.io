@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ContentImage } from '../MDXContent/MDXContent';
+import type { ContentImage } from '../../content/content';
 import styles from './Illustration.module.css';
 
 const Illustration = ({ image }: { image: ContentImage }) => {

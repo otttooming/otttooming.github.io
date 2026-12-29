@@ -7,7 +7,7 @@ const PAGES = [
   { href: '/about/me', label: 'About', Icon: User },
   { href: '/technologies', label: 'Tech', Icon: Tool },
   { href: '/projects', label: 'Projects', Icon: BookOpen },
-];
+] as const;
 
 const Header = () => (
   <header>

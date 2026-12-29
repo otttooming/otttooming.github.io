@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import type { AddressInfo } from 'node:net';
 import { after, before, test } from 'node:test';
 import next from 'next';
 
@@ -15,7 +14,10 @@ before(async () => {
   await new Promise<void>((resolve) => {
     server.listen(0, resolve);
   });
-  origin = `http://localhost:${(server.address() as AddressInfo).port}`;
+
+  const address = server.address();
+  assert(address && typeof address === 'object');
+  origin = `http://localhost:${address.port}`;
 });
 
 after(async () => {
@@ -28,7 +30,7 @@ after(async () => {
 const getAddresses = (html: string, page: string) =>
   Array.from(
     html.matchAll(/ (?:href|src)="([^"]+)"|(https:\/\/tooming\.me[^"\\<]*)/g),
-    ([, link, mention]) => {
+    ([, link, mention = '']) => {
       const address = (link ?? mention).replaceAll('&amp;', '&');
       const url = new URL(address.replace(SITE, origin), origin + page);
       const isResized = url.pathname === '/_next/image';
@@ -72,7 +74,7 @@ test('every page can be reached, and nothing on it is broken', async () => {
 
   const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text();
   const listed = new Set(
-    Array.from(sitemap.matchAll(/<loc>([^<]+)/g), ([, url]) =>
+    Array.from(sitemap.matchAll(/<loc>([^<]+)/g), ([, url = '']) =>
       url.replace(SITE, '').replace(/^$/, '/'),
     ),
   );

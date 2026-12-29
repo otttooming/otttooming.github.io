@@ -3,10 +3,7 @@ import styles from './Coop.module.css';
 
 interface CompanyLogoProps {
   href: string;
-  logo: React.ComponentType<{
-    className?: string;
-    style?: React.CSSProperties;
-  }>;
+  logo: React.ComponentType<React.ComponentProps<'svg'>>;
   maxWidth: number;
 }
 

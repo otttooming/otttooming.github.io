@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import CoverImage from '../../../components/CoverImage/CoverImage';
 import { ExternalLink } from '../../../components/Icons/Icons';
@@ -8,6 +8,7 @@ import { MDXContent } from '../../../components/MDXContent/MDXContent';
 import TagList from '../../../components/TagList/TagList';
 import { techTags } from '../../../constants/tech';
 import { projects } from '../../../content/content';
+import { getPicture } from '../../../utils/getPicture';
 import { getSharing } from '../../../utils/getSharing';
 import { onPhones } from '../../../utils/onPhones';
 import { truncate } from '../../../utils/truncate';
@@ -28,20 +29,23 @@ const getProject = async (params: Props['params']) => {
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { title, excerpt, path, images, featured } = await getProject(params);
-  const cover = { src: `${path}/${featured.src}`, ...images[featured.src] };
+  const project = await getProject(params);
+  const { title, excerpt, featured } = project;
 
   return {
     title,
     description: truncate(excerpt, 155),
-    ...getSharing(cover, title, 'summary_large_image'),
+    ...getSharing(
+      getPicture(project, featured.src),
+      title,
+      'summary_large_image',
+    ),
   };
 }
 
 export default async function ProjectPage({ params }: Props) {
   const project = await getProject(params);
-  const { title, link, company, kind, tech, path, images, featured } = project;
-  const { src, background, fit } = featured;
+  const { title, link, company, kind, tech, featured } = project;
 
   return (
     <main>
@@ -49,10 +53,9 @@ export default async function ProjectPage({ params }: Props) {
         <figure className={styles.cover}>
           <CoverImage
             alt={title}
-            src={`${path}/${src}`}
-            {...images[src]}
-            background={background}
-            fit={fit}
+            {...getPicture(project, featured.src)}
+            background={featured.background}
+            fit={featured.fit}
             variant="page"
             sizes={`(width >= 64em) 992px, ${onPhones(100)}`}
             preload={true}

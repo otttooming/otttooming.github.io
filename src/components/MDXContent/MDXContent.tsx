@@ -1,16 +1,16 @@
-import { Children, isValidElement, PropsWithChildren, ReactNode } from 'react';
-import { Entry } from '../../content/content';
+import type { Route } from 'next';
+import {
+  Children,
+  isValidElement,
+  type PropsWithChildren,
+  type ReactNode,
+} from 'react';
+import type { Entry } from '../../content/content';
+import { getPicture } from '../../utils/getPicture';
 import { isRelativeLink } from '../../utils/links';
 import Illustration from '../Illustration/Illustration';
 import { Link } from '../Link/Link';
 import MasonryGallery from '../MasonryGallery/MasonryGallery';
-
-export interface ContentImage {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-}
 
 /** Finds the images in MDX children, where paragraphs can be around them. */
 const findImages = (children: ReactNode): { src: string; alt: string }[] =>
@@ -27,35 +27,32 @@ const findImages = (children: ReactNode): { src: string; alt: string }[] =>
   });
 
 /** Shows the text of a content file. Files are linked relative to its folder. */
-export const MDXContent = ({
-  entry: { Content, path, images },
-}: {
-  entry: Entry;
-}) => {
-  const getUrl = (url: string) =>
-    isRelativeLink(url) ? `${path}/${url}` : url;
+export const MDXContent = ({ entry }: { entry: Entry }) => {
+  // The test follows all links, as TypeScript cannot check those in a text.
+  const getAddress = (url: string) =>
+    (isRelativeLink(url) ? `${entry.path}/${url}` : url) as Route;
 
-  const getImages = (children: ReactNode): ContentImage[] =>
+  const getImages = (children: ReactNode) =>
     findImages(children).map(({ src, alt }) => ({
-      src: getUrl(src),
+      ...getPicture(entry, src),
       alt,
-      ...images[src],
     }));
 
   return (
-    <Content
+    <entry.Content
       components={{
         a: ({ href = '', children }: PropsWithChildren<{ href?: string }>) => (
-          <Link href={getUrl(href)} variant="text">
+          <Link href={getAddress(href)} variant="text">
             {children}
           </Link>
         ),
         MasonryGallery: ({ children }: PropsWithChildren) => (
           <MasonryGallery images={getImages(children)} />
         ),
-        Illustration: ({ children }: PropsWithChildren) => (
-          <Illustration image={getImages(children)[0]} />
-        ),
+        Illustration: ({ children }: PropsWithChildren) =>
+          getImages(children).map((image) => (
+            <Illustration key={image.src} image={image} />
+          )),
       }}
     />
   );

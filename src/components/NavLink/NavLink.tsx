@@ -1,19 +1,20 @@
 'use client';
 
+import type { Route } from 'next';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-type Props = {
-  href: string;
-  className?: string;
+type Props<Address extends string> = {
+  href: Route<Address>;
+  className?: string | undefined;
 };
 
 /** Marks the current page, or the section that the current page is in. */
-export const NavLink = ({
+export const NavLink = <Address extends string>({
   href,
   className,
   children,
-}: React.PropsWithChildren<Props>) => {
+}: React.PropsWithChildren<Props<Address>>) => {
   const path = usePathname();
   const isSection = path.startsWith(`${href}/`);
 

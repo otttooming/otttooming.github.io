@@ -1,9 +1,10 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import CoverImage from '../../../components/CoverImage/CoverImage';
 import Layout from '../../../components/Layout/Layout';
 import { MDXContent } from '../../../components/MDXContent/MDXContent';
 import { about } from '../../../content/content';
+import { getPicture } from '../../../utils/getPicture';
 import { truncate } from '../../../utils/truncate';
 import styles from './page.module.css';
 
@@ -35,8 +36,7 @@ export default async function AboutPage({ params }: Props) {
         <figure className={styles.cover}>
           <CoverImage
             alt={alt}
-            src={`${entry.path}/${illustration}`}
-            {...entry.images[illustration]}
+            {...getPicture(entry, illustration)}
             fit="contain"
             variant="illustration"
             sizes="100vw"

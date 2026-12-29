@@ -17,7 +17,7 @@ const startTheme = () => {
   }
 
   document.addEventListener('click', ({ target }) => {
-    if (!(target as Element).closest('[data-toggle-theme]')) {
+    if (!(target instanceof Element && target.closest('[data-toggle-theme]'))) {
       return;
     }
 

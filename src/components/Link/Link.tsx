@@ -1,11 +1,12 @@
+import type { Route } from 'next';
 import NextLink from 'next/link';
-import { PropsWithChildren, ReactNode } from 'react';
+import type { PropsWithChildren, ReactNode } from 'react';
 import { isExternalLink, isFile } from '../../utils/links';
 import { ExternalLink } from '../Icons/Icons';
 import styles from './Link.module.css';
 
-type Props = {
-  href: string;
+type Props<Address extends string> = {
+  href: Route<Address>;
   variant?: 'base' | 'text';
 };
 
@@ -35,11 +36,11 @@ const withIcon = (children: ReactNode) => {
   );
 };
 
-export const Link = ({
+export const Link = <Address extends string>({
   children,
   href,
   variant = 'base',
-}: PropsWithChildren<Props>) => {
+}: PropsWithChildren<Props<Address>>) => {
   if (isExternalLink(href)) {
     return (
       <a

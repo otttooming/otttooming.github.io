@@ -1,11 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE_NAME } from '../constants/site';
-
-interface Picture {
-  src: string;
-  width: number;
-  height: number;
-}
+import type { Picture } from '../content/content';
 
 const WIDTH = 1200;
 

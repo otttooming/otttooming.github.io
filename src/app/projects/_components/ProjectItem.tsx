@@ -1,7 +1,8 @@
 import CoverImage from '../../../components/CoverImage/CoverImage';
 import { Link } from '../../../components/Link/Link';
 import Logo from '../../../components/Logo/Logo';
-import { Project } from '../../../content/content';
+import type { Project } from '../../../content/content';
+import { getPicture } from '../../../utils/getPicture';
 import { onPhones } from '../../../utils/onPhones';
 import { truncate } from '../../../utils/truncate';
 import { ProjectHeader } from './ProjectHeader';
@@ -14,15 +15,13 @@ type Props = {
 };
 
 export const ProjectItem = ({ project, preload }: Props) => {
-  const { title, slug, path, images, company, kind, excerpt, featured } =
-    project;
+  const { title, slug, company, kind, excerpt, featured } = project;
 
   return (
     <li className={styles.item}>
       <div className={styles.picture}>
         <CoverImage
-          src={`${path}/${featured.src}`}
-          {...images[featured.src]}
+          {...getPicture(project, featured.src)}
           background={featured.background}
           // The title next to it says the same.
           alt=""

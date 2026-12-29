@@ -1,4 +1,5 @@
-import { projects, Technology } from '../../content/content';
+import { projects, type Technology } from '../../content/content';
+import { getPicture } from '../../utils/getPicture';
 import { onPhones } from '../../utils/onPhones';
 import CoverImage from '../CoverImage/CoverImage';
 import { Link } from '../Link/Link';
@@ -19,9 +20,7 @@ const Card = ({ technology }: { technology: Technology }) => {
   return (
     <li
       className={styles.card}
-      style={
-        { '--card-background': featured.background } as React.CSSProperties
-      }
+      style={{ '--card-background': featured.background }}
     >
       <div className={styles.header}>
         <div className={styles.logo}>{Logo && <Logo />}</div>
@@ -29,16 +28,15 @@ const Card = ({ technology }: { technology: Technology }) => {
         <ul className={styles.projects} aria-label={`Projects with ${title}`}>
           {projects
             .filter(({ tech }) => tech.some((tag) => tag === slug))
-            .map(({ slug, title, path, images, featured }) => (
-              <li key={slug}>
-                <Link href={`/projects/${slug}`}>
+            .map((project) => (
+              <li key={project.slug}>
+                <Link href={`/projects/${project.slug}`}>
                   <CoverImage
-                    alt={title}
-                    src={`${path}/${featured.src}`}
-                    background={featured.background}
-                    {...images[featured.src]}
+                    {...getPicture(project, project.featured.src)}
+                    alt={project.title}
+                    background={project.featured.background}
+                    fit={project.featured.fit}
                     sizes={`(width >= 48em) 232px, ${onPhones(45)}`}
-                    fit={featured.fit}
                     variant="card"
                   />
                 </Link>

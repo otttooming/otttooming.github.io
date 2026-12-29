@@ -1,16 +1,14 @@
 import Image from 'next/image';
+import type { Picture } from '../../content/content';
 import styles from './CoverImage.module.css';
 
-type Props = {
-  src: string;
+type Props = Picture & {
   alt: string;
-  height: number;
-  width: number;
   sizes: string;
   /** How the image is used, which decides how tall it can get. */
   variant: 'page' | 'list' | 'card' | 'illustration';
-  background?: string;
-  fit?: 'contain' | 'cover';
+  background?: string | undefined;
+  fit?: 'contain' | 'cover' | undefined;
   preload?: boolean;
 };
 
@@ -23,7 +21,7 @@ const CoverImage = ({
   variant,
   background,
   fit = 'cover',
-  preload,
+  preload = false,
 }: Props) => {
   return (
     <div

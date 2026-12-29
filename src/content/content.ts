@@ -13,12 +13,21 @@ import {
   textLike,
 } from './fields';
 
-interface ImageSize {
+export interface ImageSize {
   width: number;
   height: number;
 }
 
-/** What `loader.mjs` and the MDX compiler make of a content file. */
+export interface Picture extends ImageSize {
+  src: string;
+}
+
+/** A picture in the text of a content file. */
+export interface ContentImage extends Picture {
+  alt: string;
+}
+
+/** What `loader.ts` and the MDX compiler make of a content file. */
 interface ContentModule {
   default: React.ComponentType<{
     components?: Record<string, React.ElementType>;
@@ -68,29 +77,17 @@ const aboutFields = group({
 export type Project = Entry<ReturnType<typeof projectFields>>;
 export type Technology = Entry<ReturnType<typeof technologyFields>>;
 
-const getFrontmatter = <Frontmatter>(
-  file: string,
-  { frontmatter }: ContentModule,
-  fields: Field<Frontmatter>,
-) => {
-  try {
-    return fields(frontmatter, '');
-  } catch (error) {
-    throw new Error(`${file.slice(1)}: ${(error as Error).message}`);
-  }
-};
-
 const getEntries = <Frontmatter>(
   modules: Record<string, ContentModule>,
   fields: Field<Frontmatter>,
 ): Entry<Frontmatter>[] =>
   Object.entries(modules).map(([file, module]) => {
-    const { default: Content, excerpt, images } = module;
+    const { default: Content, frontmatter, excerpt, images } = module;
     const path = file.slice('/public'.length, -'/index.mdx'.length);
     const slug = path.slice(path.lastIndexOf('/') + 1);
 
     return {
-      ...getFrontmatter(file, module, fields),
+      ...fields(frontmatter, `${file.slice(1)}:`),
       slug,
       path,
       excerpt,

@@ -1,4 +1,4 @@
-import { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { getURISafeString } from '../../utils/getURISafeString';
 import { PieChart } from '../PieChart/PieChart';
 import { Socials } from '../Socials/Socials';

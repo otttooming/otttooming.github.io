@@ -1,6 +1,13 @@
 import { open, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parse } from 'yaml';
+import type { ImageSize } from './content';
+
+/** The part of the webpack loader API that this loader needs. */
+interface LoaderContext {
+  resourcePath: string;
+  addDependency: (file: string) => void;
+}
 
 /**
  * Next.js compiles the content in `public/content` with its own MDX compiler,
@@ -13,7 +20,10 @@ import { parse } from 'yaml';
  * - `images`: the size of every image in the text and the frontmatter, to
  *   reserve space for it
  */
-export default async function contentLoader(source) {
+export default async function contentLoader(
+  this: LoaderContext,
+  source: string,
+): Promise<string> {
   // Turbopack keeps its results, and does not notice changes to this file itself.
   this.addDependency(import.meta.filename);
 
@@ -21,7 +31,7 @@ export default async function contentLoader(source) {
     /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(source) ?? [];
   const body = source.slice(frontmatterBlock.length);
 
-  const frontmatter = parse(yaml);
+  const frontmatter: unknown = parse(yaml);
 
   const exports = {
     frontmatter,
@@ -38,7 +48,7 @@ export default async function contentLoader(source) {
 
 const NOT_A_PARAGRAPH = /^(#|<|!\[|[-*] |\d+\. )/;
 
-function getExcerpt(body) {
+function getExcerpt(body: string) {
   const paragraph = body
     .split(/\r?\n\s*\r?\n/)
     .map((block) => block.trim())
@@ -52,27 +62,35 @@ function getExcerpt(body) {
 
 const IMAGE = /!\[[^\]]*\]\(([^)\s]+)\)/g;
 
-function getImages(body, frontmatter) {
-  const { src, illustration } = frontmatter?.featured ?? {};
+function getImages(body: string, frontmatter: unknown) {
+  const { featured } = isObject(frontmatter) ? frontmatter : {};
+  const { src, illustration } = isObject(featured) ? featured : {};
   const names = Array.from(body.matchAll(IMAGE), ([, name]) => name);
 
   return new Set([src, illustration, ...names].filter(isText));
 }
 
-const isText = (value) => typeof value === 'string' && value !== '';
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null;
 
-async function getImageSizes(names, { resourcePath, addDependency }) {
+const isText = (value: unknown): value is string =>
+  typeof value === 'string' && value !== '';
+
+async function getImageSizes(
+  names: Set<string>,
+  { resourcePath, addDependency }: LoaderContext,
+): Promise<Record<string, ImageSize>> {
   const sizes = Array.from(names, async (name) => {
     const file = path.join(path.dirname(resourcePath), name);
     addDependency(file);
 
-    return [name, await getImageSize(file)];
+    return [name, await getImageSize(file)] as const;
   });
 
   return Object.fromEntries(await Promise.all(sizes));
 }
 
-async function getImageSize(file) {
+async function getImageSize(file: string) {
   const size = await READERS[path.extname(file).toLowerCase()]?.(file);
 
   if (!size?.width || !size.height) {
@@ -84,41 +102,35 @@ async function getImageSize(file) {
   return size;
 }
 
-const READERS = {
+const READERS: Record<
+  string,
+  (file: string) => Promise<ImageSize | undefined>
+> = {
   '.png': readPngSize,
   '.jpg': readJpegSize,
   '.jpeg': readJpegSize,
   '.svg': readSvgSize,
 };
 
-async function readHeader(file, length) {
+async function readPngSize(file: string) {
   const handle = await open(file);
 
   try {
-    const { buffer, bytesRead } = await handle.read({
-      buffer: Buffer.alloc(length),
-      position: 0,
-    });
+    const { buffer } = await handle.read({ buffer: Buffer.alloc(24) });
 
-    return buffer.subarray(0, bytesRead);
+    return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
   } finally {
     await handle.close();
   }
 }
 
-async function readPngSize(file) {
-  const header = await readHeader(file, 24);
-
-  return { width: header.readUInt32BE(16), height: header.readUInt32BE(20) };
-}
-
 /** Skips from segment to segment until the one that starts the image frame. */
-async function readJpegSize(file) {
+async function readJpegSize(file: string) {
   const data = await readFile(file);
   let offset = 2;
 
   while (offset < data.length) {
-    const marker = data[offset + 1];
+    const marker = data.readUInt8(offset + 1);
     const isFrame =
       marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker);
 
@@ -131,12 +143,14 @@ async function readJpegSize(file) {
 
     offset += 2 + data.readUInt16BE(offset + 2);
   }
+
+  return undefined;
 }
 
-async function readSvgSize(file) {
-  const [tag] = /<svg[^>]*>/.exec(await readFile(file, 'utf8')) ?? [''];
-  const [, , width, height] =
-    /viewBox="([\d.-]+) ([\d.-]+) ([\d.]+) ([\d.]+)"/.exec(tag)?.slice(1) ?? [];
+async function readSvgSize(file: string) {
+  const [tag = ''] = /<svg[^>]*>/.exec(await readFile(file, 'utf8')) ?? [];
+  const [, width, height] =
+    /viewBox="[\d.-]+ [\d.-]+ ([\d.]+) ([\d.]+)"/.exec(tag) ?? [];
 
   return { width: Number(width), height: Number(height) };
 }

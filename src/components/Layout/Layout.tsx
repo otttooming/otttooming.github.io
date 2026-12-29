@@ -1,11 +1,11 @@
-import { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import styles from './Layout.module.css';
 
 const Breakout = ({
   children,
-  as: ComponentTag = 'section',
+  as: ComponentTag,
 }: PropsWithChildren<{
-  as?: React.ElementType;
+  as: 'main' | 'article';
 }>) => <ComponentTag className={styles.breakout}>{children}</ComponentTag>;
 
 export default {

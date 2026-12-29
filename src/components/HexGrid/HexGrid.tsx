@@ -16,7 +16,7 @@ const TECH = [
     Icon: Logos.GraphQL,
     color: 'rgb(221 23 151 / 0.75)',
   },
-];
+] as const;
 
 const HexGrid = () => {
   return (

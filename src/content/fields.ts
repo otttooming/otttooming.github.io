@@ -13,11 +13,19 @@ type Values<Fields> = {
 const isMissing = (value: unknown) =>
   value === undefined || value === null || value === '';
 
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null;
+
+const isKeyOf = <Key extends string>(
+  object: Record<Key, unknown>,
+  value: unknown,
+): value is Key => typeof value === 'string' && Object.hasOwn(object, value);
+
 const fail = (name: string, value: unknown, advice: string): never => {
   throw new Error(
     isMissing(value)
-      ? `"${name}" is missing`
-      : `"${name}" can't be ${JSON.stringify(value)}. ${advice}`,
+      ? `${name} is missing`
+      : `${name} can't be ${JSON.stringify(value)}. ${advice}`,
   );
 };
 
@@ -29,10 +37,13 @@ export const text: Field<string> = (value, name) =>
 /** Text in a fixed form, such as a date. */
 export const textLike =
   (pattern: RegExp, example: string): Field<string> =>
-  (value, name) =>
-    pattern.test(text(value, name))
-      ? (value as string)
+  (value, name) => {
+    const result = text(value, name);
+
+    return pattern.test(result)
+      ? result
       : fail(name, value, `It has to look like ${example}`);
+  };
 
 export const number: Field<number> = (value, name) =>
   isMissing(value) || Number.isNaN(Number(value))
@@ -52,8 +63,8 @@ export const keyOf =
     file: string,
   ): Field<Key> =>
   (value, name) =>
-    typeof value === 'string' && Object.hasOwn(object, value)
-      ? (value as Key)
+    isKeyOf(object, value)
+      ? value
       : fail(
           name,
           value,
@@ -78,12 +89,15 @@ export const group =
     fields: Fields,
   ): Field<Values<Fields>> =>
   (value, name) => {
-    const values = (value ?? {}) as Record<string, unknown>;
+    const values = isObject(value) ? value : {};
+    // The name of the file ends with a colon, and groups are joined with a dot.
+    const prefix = name.endsWith(':') ? `${name} ` : `${name}.`;
 
+    // TypeScript does not know which values belong to which names here.
     return Object.fromEntries(
       Object.entries(fields).map(([key, field]) => [
         key,
-        field(values[key], name ? `${name}.${key}` : key),
+        field(values[key], prefix + key),
       ]),
     ) as Values<Fields>;
   };

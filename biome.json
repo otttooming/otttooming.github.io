@@ -21,10 +21,17 @@
         "noSvgWithoutTitle": "off"
       },
       "style": {
-        "useImportType": "off"
+        "useImportType": "error"
       },
       "suspicious": {
-        "noArrayIndexKey": "off"
+        "noImportCycles": "error",
+        "noEvolvingTypes": "error"
+      },
+      "correctness": {
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error",
+        "noUnusedFunctionParameters": "error",
+        "noUndeclaredDependencies": "error"
       }
     }
   },

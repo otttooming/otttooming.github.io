@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { useId } from 'react';
-import { ContentImage } from '../MDXContent/MDXContent';
+import type { ContentImage } from '../../content/content';
 import styles from './Lightbox.module.css';
 
 type Props = {

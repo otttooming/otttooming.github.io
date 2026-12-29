@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Montserrat } from 'next/font/google';
-import { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { themeScript } from '../components/DarkMode/theme';
 import Footer from '../components/Footer/Footer';
 import Header from '../components/Header';

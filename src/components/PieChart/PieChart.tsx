@@ -92,7 +92,7 @@ export const PieChart = ({ data, info }: Props) => {
           <li
             key={name}
             className={styles.legendItem}
-            style={{ '--color': color } as React.CSSProperties}
+            style={{ '--color': color }}
           >
             {name}
           </li>
