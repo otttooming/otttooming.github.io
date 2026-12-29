@@ -13,7 +13,13 @@ const LOGOS: Record<string, React.ComponentType> = {
   typescript: Logos.TypeScript,
 };
 
-const Card = ({ technology }: { technology: Technology }) => {
+type Props = {
+  technology: Technology;
+  /** Loads the first picture right away, for the card at the top of the page. */
+  preload: boolean;
+};
+
+const Card = ({ technology, preload }: Props) => {
   const { title, slug, featured } = technology;
   const Logo = LOGOS[slug];
 
@@ -28,7 +34,7 @@ const Card = ({ technology }: { technology: Technology }) => {
         <ul className={styles.projects} aria-label={`Projects with ${title}`}>
           {projects
             .filter(({ tech }) => tech.some((tag) => tag === slug))
-            .map((project) => (
+            .map((project, index) => (
               <li key={project.slug}>
                 <Link href={`/projects/${project.slug}`}>
                   <CoverImage
@@ -38,6 +44,7 @@ const Card = ({ technology }: { technology: Technology }) => {
                     fit={project.featured.fit}
                     sizes={`(width >= 48em) 232px, ${onPhones(45)}`}
                     variant="card"
+                    preload={preload && index === 0}
                   />
                 </Link>
               </li>

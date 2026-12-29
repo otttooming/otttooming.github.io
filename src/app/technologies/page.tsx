@@ -25,8 +25,12 @@ export default function Technologies() {
       </PageIntro>
 
       <ol className={styles.list}>
-        {technologies.map((technology) => (
-          <Card key={technology.slug} technology={technology} />
+        {technologies.map((technology, index) => (
+          <Card
+            key={technology.slug}
+            technology={technology}
+            preload={index === 0}
+          />
         ))}
       </ol>
     </Layout.Breakout>
